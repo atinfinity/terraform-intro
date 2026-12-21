@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">共通のコードを使い、値・状態・プロジェクトを環境ごとに分ける</text>
+  <rect x="30" y="250" width="260" height="160" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="54" y="290" font-size="20" font-weight="700">共通のコード</text>
+  <text x="54" y="322" font-size="16" font-family="Menlo" fill="#5a5a5a">modules/app</text>
+  <text x="54" y="356" font-size="16">どちらの環境からも</text>
+  <text x="54" y="380" font-size="16">同じものを呼び出す</text>
+  <rect x="390" y="90" width="330" height="220" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="414" y="130" font-size="20" font-weight="700">開発用のフォルダ</text>
+  <text x="414" y="162" font-size="16" font-family="Menlo" fill="#5a5a5a">envs/dev</text>
+  <text x="414" y="202" font-size="15" font-family="Menlo" fill="#5a5a5a">main.tf</text>
+  <text x="414" y="226" font-size="15">共通のコードを呼び出す</text>
+  <text x="414" y="262" font-size="15" font-family="Menlo" fill="#5a5a5a">terraform.tfvars</text>
+  <text x="414" y="286" font-size="15" font-family="Menlo" fill="#5a5a5a">versioning = false</text>
+  <rect x="870" y="90" width="400" height="220" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="894" y="126" font-size="20" font-weight="700">開発用のプロジェクト</text>
+  <rect x="918" y="144" width="328" height="66" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="936" y="172" font-size="16" font-weight="700">アプリのバケット</text>
+  <text x="936" y="196" font-size="14" font-family="Menlo" fill="#5a5a5a">…-dev-app</text>
+  <rect x="918" y="226" width="328" height="66" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="936" y="254" font-size="16" font-weight="700">状態ファイル</text>
+  <text x="936" y="278" font-size="14" font-family="Menlo" fill="#5a5a5a">environments/dev/default.tfstate</text>
+  <path d="M294,330 L340,330 L340,200 L384,200" stroke="#9a9a90" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <line x1="724" y1="177" x2="912" y2="177" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <line x1="724" y1="259" x2="912" y2="259" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="795" y="166" font-size="16" text-anchor="middle">作る</text>
+  <text x="795" y="248" font-size="16" text-anchor="middle">記録する</text>
+  <rect x="390" y="350" width="330" height="220" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="414" y="390" font-size="20" font-weight="700">本番用のフォルダ</text>
+  <text x="414" y="422" font-size="16" font-family="Menlo" fill="#5a5a5a">envs/prod</text>
+  <text x="414" y="462" font-size="15" font-family="Menlo" fill="#5a5a5a">main.tf</text>
+  <text x="414" y="486" font-size="15">共通のコードを呼び出す</text>
+  <text x="414" y="522" font-size="15" font-family="Menlo" fill="#5a5a5a">terraform.tfvars</text>
+  <text x="414" y="546" font-size="15" font-family="Menlo" fill="#5a5a5a">versioning = true</text>
+  <rect x="870" y="350" width="400" height="220" rx="12" fill="#ffffff" stroke="#d98b2b" stroke-width="2"/>
+  <text x="894" y="386" font-size="20" font-weight="700">本番用のプロジェクト</text>
+  <rect x="918" y="404" width="328" height="66" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="936" y="432" font-size="16" font-weight="700">アプリのバケット</text>
+  <text x="936" y="456" font-size="14" font-family="Menlo" fill="#5a5a5a">…-prod-app</text>
+  <rect x="918" y="486" width="328" height="66" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="936" y="514" font-size="16" font-weight="700">状態ファイル</text>
+  <text x="936" y="538" font-size="14" font-family="Menlo" fill="#5a5a5a">environments/prod/default.tfstate</text>
+  <path d="M294,330 L340,330 L340,460 L384,460" stroke="#9a9a90" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <line x1="724" y1="437" x2="912" y2="437" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <line x1="724" y1="519" x2="912" y2="519" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="795" y="426" font-size="16" text-anchor="middle">作る</text>
+  <text x="795" y="508" font-size="16" text-anchor="middle">記録する</text>
+</svg>

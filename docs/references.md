@@ -13,6 +13,8 @@
 - [モジュール](https://developer.hashicorp.com/terraform/language/modules)：考え方と使い方
 - [モジュールの作り方](https://developer.hashicorp.com/terraform/language/modules/develop)
 - [バージョンの指定](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)：`~>` などの書き方
+- [workspace](https://developer.hashicorp.com/terraform/cli/workspaces)：使う場面と、向いていない場面
+- [スタイルガイド](https://developer.hashicorp.com/terraform/language/style)：ファイルや環境の分け方
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
 
 ## Google Cloudプロバイダ { #provider }
@@ -28,6 +30,7 @@
 - [Google CloudのTerraformドキュメント](https://docs.cloud.google.com/docs/terraform)
 - [Cloud Storageに状態を保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)
 - [再利用できるモジュールのベストプラクティス](https://docs.cloud.google.com/docs/terraform/best-practices/reusable-modules)
+- [ルートモジュールのベストプラクティス](https://docs.cloud.google.com/docs/terraform/best-practices/root-modules)：環境ごとのフォルダの分け方
 - [Cloud Storageの料金](https://cloud.google.com/storage/pricing)
 
 ## 姉妹サイト { #sister }
