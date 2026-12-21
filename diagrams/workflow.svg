@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="520" viewBox="0 0 1300 520" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/></marker>
+  </defs>
+  <rect width="1300" height="520" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">Terraformの基本の流れ</text>
+  <g stroke-width="2">
+    <rect x="30" y="130" width="220" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf"/>
+    <rect x="285" y="130" width="220" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf"/>
+    <rect x="540" y="130" width="220" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf"/>
+    <rect x="795" y="130" width="220" height="150" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+    <rect x="1050" y="130" width="220" height="150" rx="12" fill="#fbefe0" stroke="#d98b2b"/>
+  </g>
+  <g font-size="22" font-weight="700" font-family="Menlo">
+    <text x="50" y="172">main.tf</text><text x="305" y="172">init</text><text x="560" y="172">plan</text><text x="815" y="172">apply</text><text x="1070" y="172">destroy</text>
+  </g>
+  <g font-size="16">
+    <text x="50" y="208">作りたい構成を</text><text x="50" y="232">コードで書く</text>
+    <text x="305" y="208">プロバイダを</text><text x="305" y="232">ダウンロードする</text>
+    <text x="560" y="208">何を作る・変える・</text><text x="560" y="232">消すかを見る</text>
+    <text x="815" y="208">差分を確かめて</text><text x="815" y="232">実際に反映する</text>
+    <text x="1070" y="208">作ったものを</text><text x="1070" y="232">まとめて消す</text>
+  </g>
+  <g font-size="14" fill="#5a5a5a">
+    <text x="305" y="262">最初に1回</text><text x="560" y="262">まだ何も変わらない</text><text x="815" y="262">yes と答えると実行</text><text x="1070" y="262">yes と答えると実行</text>
+  </g>
+  <g stroke="#9a9a90" stroke-width="2">
+    <line x1="252" y1="205" x2="281" y2="205" marker-end="url(#a)"/><line x1="507" y1="205" x2="536" y2="205" marker-end="url(#a)"/><line x1="762" y1="205" x2="791" y2="205" marker-end="url(#a)"/><line x1="1017" y1="205" x2="1046" y2="205" marker-end="url(#a)"/>
+  </g>
+  <path d="M905,126 L905,96 L140,96 L140,124" fill="none" stroke="#9a9a90" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="522" y="86" font-size="15" fill="#5a5a5a" text-anchor="middle">変えたいときは、コードを直して plan → apply をくり返す</text>
+  <rect x="795" y="370" width="475" height="110" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="819" y="412" font-size="20" font-weight="700">Google Cloud</text>
+  <text x="819" y="446" font-size="16">バケットなどの実物（リソース）</text>
+  <line x1="905" y1="284" x2="905" y2="364" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="917" y="330" font-size="15" fill="#2f72d4">作成・変更</text>
+  <line x1="1160" y1="284" x2="1160" y2="364" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="1172" y="330" font-size="15" fill="#b8661a">削除</text>
+</svg>
