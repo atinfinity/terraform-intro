@@ -234,4 +234,4 @@ Destroy complete! Resources: 2 destroyed.
 | `Inconsistent dependency lock file` | `init` をまだ実行していない | `terraform init` を実行する |
 | `Apply cancelled.` と出て、何も作られない | `yes` 以外を入力した | もう一度 `terraform apply` を実行し、`yes` と入力する |
 
-次は、[インストールと準備](setup.md)の残りを済ませて、[最初のバケットを作る](tutorial-first-bucket.md)に進みましょう。課金を設定しない場合は、[HCLの基本](hcl.md)を読んだあと、[式と関数](expressions.md)、[同じものを複数作る](for-each.md)、[エラーメッセージの読み方](errors.md)、[terraform test](testing.md)、[静的チェック](static-check.md)も手を動かして試せます。
+次は、[インストールと準備](setup.md)の残りを済ませて、[最初のバケットを作る](tutorial-first-bucket.md)に進みましょう。課金を設定しない場合は、[HCLの基本](hcl.md)を読んだあと、[式と関数](expressions.md)、[同じものを複数作る](for-each.md)、[エラーメッセージの読み方](errors.md)、[importブロックを課金なしで試す](import-local.md)、[terraform test](testing.md)、[静的チェック](static-check.md)も手を動かして試せます。
