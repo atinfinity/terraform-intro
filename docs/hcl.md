@@ -1,6 +1,6 @@
 # HCLの基本
 
-Terraformのコードは、**HCL**（HashiCorp Configuration Language）という書式で書きます。[最初のチュートリアル](tutorial-first-bucket.md)のコードを読み解き、変数やくり返しを足していきます。
+Terraformのコードは、**HCL**（HashiCorp Configuration Language）という書式で書きます。[最初のバケットを作る](tutorial-first-bucket.md)チュートリアルのコードを読み解き、変数やくり返しを足していきます。
 
 このページは、読むだけでかまいません。コードの全体は[examples/hcl-basics](https://github.com/atinfinity/terraform-intro/tree/main/examples/hcl-basics)にあります。
 

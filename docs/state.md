@@ -48,7 +48,7 @@ Gitで管理するフォルダには、次の `.gitignore` を置きます。
 - 誰かが `apply` している間は**ロック**がかかり、同時に変更されない
 - バケットの**バージョニング**を有効にすると、前の状態に戻せる
 
-ここからは、[最初のチュートリアル](tutorial-first-bucket.md)のフォルダを使って試します。
+ここからは、[最初のバケットを作る](tutorial-first-bucket.md)チュートリアルのフォルダを使って試します。
 
 ### 1. 状態ファイル用のバケットを作る { #state-bucket }
 
@@ -159,7 +159,7 @@ gcloud storage ls
 
 ### 5. 手元に置く形に戻す { #back-to-local }
 
-もう一度最初のチュートリアルを試すなら、片付けたあとに、`main.tf` から `backend "gcs"` のブロックを消し、`rm -rf .terraform` を実行してから `terraform init` します。
+もう一度、最初のバケットを作るチュートリアルを試すなら、片付けたあとに、`main.tf` から `backend "gcs"` のブロックを消し、`rm -rf .terraform` を実行してから `terraform init` します。
 
 ## よくあるつまずき { #troubleshooting }
 

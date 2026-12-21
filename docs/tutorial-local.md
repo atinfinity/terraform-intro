@@ -11,7 +11,9 @@
 
 ## ステップ0：Terraformを入れる { #install }
 
-[インストールと準備](setup.md#install)の「2. Terraformを入れる」だけを済ませます。プロジェクトの用意やgcloudの設定は、まだいりません。Cloud Shellを使う場合も、必要なのはGoogleアカウントだけです。
+[インストールと準備](setup.md#install)の「2. Terraformを入れる」だけを済ませます。プロジェクトの用意やgcloudの設定は、まだいりません。Cloud Shellを使う場合も、課金の設定はいりません。Googleアカウントでログインし、確認画面が出たら案内に従ってください。開けないときは、手元のPCで試せます。
+
+このページのコマンドは、bashやzsh用です。Windowsでは、Cloud Shell、WSL、Git Bashのどれかを使ってください。
 
 ```bash
 terraform version
@@ -206,7 +208,7 @@ cat hello.txt
 terraform destroy
 ```
 
-消えるものが `-` 付きで表示されます。今回作った2つだけであることを確かめて、`yes` と入力します。
+消えるものが `-` 付きで表示されます。今回作った2つだけであることを確かめて、`yes` と入力します。1つしか出ないときは、`hello.txt` が手で書き換えられたままです。`no` と答え、ステップ7の `terraform apply` で戻してからやり直してください。
 
 ```text
 Destroy complete! Resources: 2 destroyed.
@@ -228,7 +230,7 @@ Destroy complete! Resources: 2 destroyed.
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | `terraform: command not found` | Terraformが入っていない。Cloud Shellでは、開き直して `PATH` の設定が消えた | [インストール](setup.md#install)を確かめる |
-| `No configuration files` | `main.tf` のあるフォルダにいない | `cd ~/tf-local` で移動する |
+| `No configuration files`、または `init` で `Terraform initialized in an empty directory!` | `main.tf` のあるフォルダにいない | `cd ~/tf-local` で移動する |
 | `Inconsistent dependency lock file` | `init` をまだ実行していない | `terraform init` を実行する |
 | `Apply cancelled.` と出て、何も作られない | `yes` 以外を入力した | もう一度 `terraform apply` を実行し、`yes` と入力する |
 
