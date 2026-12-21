@@ -54,4 +54,4 @@
 
     Terraformは2023年8月に、ライセンスをBusiness Source License（BSL）に変えると発表しました。自社のインフラを管理するような通常の使い方は、無料のまま続けられます。Terraformと競合する製品を作る場合などに制限があります（[公式FAQ](https://www.hashicorp.com/en/license-faq)）。変更前のTerraformから分かれたオープンソース版に、[OpenTofu](https://opentofu.org/)があります。このサイトではTerraformを使います。
 
-次は、[インストールと準備](setup.md)に進みましょう。
+次は、[課金なしで試す](tutorial-local.md)で、クラウドを使わずにこの流れを体験しましょう。すぐにGoogle Cloudで始めたい場合は、[インストールと準備](setup.md)に進んでください。

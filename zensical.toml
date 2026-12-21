@@ -14,6 +14,7 @@ nav = [
   { "はじめに" = "index.md" },
   { "まず一周する" = [
     { "Terraformとは" = "overview.md" },
+    { "チュートリアル：課金なしで試す" = "tutorial-local.md" },
     { "インストールと準備" = "setup.md" },
     { "チュートリアル：最初のバケットを作る" = "tutorial-first-bucket.md" },
   ] },
