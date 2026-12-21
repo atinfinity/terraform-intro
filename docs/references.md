@@ -20,6 +20,7 @@
 - [removedブロック](https://developer.hashicorp.com/terraform/language/block/removed)
 - [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)
 - [Terraformの自動実行](https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform)：CI/CDで動かすときの考え方
+- [テスト](https://developer.hashicorp.com/terraform/language/tests)と[モック](https://developer.hashicorp.com/terraform/language/tests/mocking)
 - [秘密の値の扱い](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
 

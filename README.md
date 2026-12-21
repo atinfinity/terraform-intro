@@ -23,7 +23,7 @@ zensical serve
 - `zensical.toml` … サイト設定とナビゲーション
 - `.github/workflows/docs.yml` … `main` へのpushでGitHub Pagesへ自動デプロイ
 - `.github/workflows/docs-check.yml` … PRでサイトのビルドを確認
-- `.github/workflows/examples-check.yml` … PRで `examples/` の書式と文法を確認（Google Cloudには接続しない）
+- `.github/workflows/examples-check.yml` … PRで `examples/` の書式・文法・テストを確認（Google Cloudには接続しない）
 
 `examples/` には `.terraform.lock.hcl` を入れていません。指定した範囲で最新のプロバイダでも文法に問題がないことを、CIで確かめるためです。自分の構成では、Gitに入れてください。
 
