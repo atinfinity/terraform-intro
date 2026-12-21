@@ -15,6 +15,7 @@
 | 流れ | apply | terraform apply | 差分を確かめてから反映するコマンド |
 | 流れ | destroy | terraform destroy | Terraformで作ったものを、まとめて消すコマンド |
 | 流れ | fmt | terraform fmt | コードの書式を標準の形にそろえるコマンド |
+| 流れ | graph | terraform graph | リソースの依存関係を、DOTという図の書式で表示するコマンド |
 | 流れ | validate | terraform validate | コードの文法を確かめるコマンド |
 | 流れ | 作り直し | Replacement | 一度消して作り直す変更。`plan` では `-/+` と表示され、データが消えることがある |
 | 書き方 | HCL | HashiCorp Configuration Language | Terraformのコードの書式 |
@@ -25,6 +26,9 @@
 | 書き方 | ローカル値 | Local value | コードの中で使う値に付けた名前。`locals` で定義し、`local.名前` で使う |
 | 書き方 | 出力 | Output value | 作ったあとに取り出す値。`output` で定義する |
 | 書き方 | 参照 | Reference | ほかのブロックの値を使うこと。作る順番もここから決まる |
+| 書き方 | 依存関係 | Dependency | あるリソースを作るのに、別のリソースが先に必要だという関係。参照から自動で決まる |
+| 書き方 | depends_on | depends_on | 参照で表せない依存関係を、手で足す指定 |
+| 書き方 | templatefile | templatefile | ひな形のファイルに値を埋め込み、文字列にする関数 |
 | 書き方 | for_each | for_each | 集まりの要素ごとに、リソースを1つずつ作る指定 |
 | 書き方 | tfvarsファイル | Variable definitions file | 変数の値を書くファイル。`terraform.tfvars` は自動で読み込まれる |
 | 状態 | 状態ファイル | State (tfstate) | Terraformが作ったものの記録。秘密の値が入ることがあるので、Gitに入れない |
@@ -37,6 +41,13 @@
 | Google Cloud | オブジェクト | Object | バケットに置いたファイル |
 | Google Cloud | バージョニング | Object Versioning | 上書きや削除をしても、前の版のオブジェクトを残す設定 |
 | Google Cloud | ロール | Role | 権限をまとめたもの。ユーザーやサービスアカウントに付ける |
+| Google Cloud | VPCネットワーク | VPC network | Google Cloudの中に作る、自分専用のネットワーク |
+| Google Cloud | サブネット | Subnet | VPCネットワークの中の、IPアドレスの範囲。リージョンごとに作る |
+| Google Cloud | ゾーン | Zone | リージョンの中の区画。VMはどれか1つのゾーンに作る |
+| Google Cloud | 外部IPアドレス | External IP address | インターネットから届くIPアドレス。VMで使っている間は料金がかかる |
+| Google Cloud | 起動スクリプト | Startup script | VMの起動時に自動で実行されるスクリプト |
+| Google Cloud | ファイアウォールルール | Firewall rule | どの通信を通すかを決める設定 |
+| Google Cloud | ネットワークタグ | Network tag | VMに付ける札。ファイアウォールルールの対象を選ぶのに使う |
 | Google Cloud | ラベル | Label | リソースに付ける、分類用の名前と値の組 |
 | Google Cloud | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
 | Google Cloud | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | Terraformなどのプログラムが自動で探して使う認証情報 |

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="520" viewBox="0 0 1300 520" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8661a"/></marker>
+  </defs>
+  <rect width="1300" height="520" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">参照から、作る順番が決まる</text>
+  <g font-size="18" font-weight="700" fill="#5a5a5a" text-anchor="middle">
+    <text x="190" y="104">1番目</text><text x="650" y="104">2番目（同時に作れる）</text><text x="1110" y="104">3番目</text>
+  </g>
+  <rect x="30" y="200" width="320" height="100" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="190" y="240" font-size="20" font-weight="700" text-anchor="middle">ネットワーク</text>
+  <text x="190" y="274" font-size="15" font-family="Menlo" fill="#5a5a5a" text-anchor="middle">tf-net</text>
+  <rect x="490" y="130" width="320" height="100" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="650" y="170" font-size="20" font-weight="700" text-anchor="middle">サブネット</text>
+  <text x="650" y="204" font-size="15" font-family="Menlo" fill="#5a5a5a" text-anchor="middle">tf-subnet</text>
+  <rect x="490" y="290" width="320" height="100" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="650" y="330" font-size="20" font-weight="700" text-anchor="middle">ファイアウォールルール</text>
+  <text x="650" y="364" font-size="15" font-family="Menlo" fill="#5a5a5a" text-anchor="middle">tf-allow-http</text>
+  <rect x="950" y="130" width="320" height="100" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="1110" y="170" font-size="20" font-weight="700" text-anchor="middle">VM</text>
+  <text x="1110" y="204" font-size="15" font-family="Menlo" fill="#5a5a5a" text-anchor="middle">tf-web</text>
+  <g stroke="#2f72d4" stroke-width="2.5" fill="none">
+    <path d="M354,230 L420,230 L420,180 L484,180" marker-end="url(#b)"/>
+    <path d="M354,270 L420,270 L420,340 L484,340" marker-end="url(#b)"/>
+    <path d="M814,180 L944,180" marker-end="url(#b)"/>
+  </g>
+  <path d="M1270,450 L30,450" stroke="#b8661a" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#o)"/>
+  <rect x="440" y="430" width="420" height="40" fill="#ffffff"/>
+  <text x="650" y="456" font-size="18" fill="#b8661a" text-anchor="middle">destroy のときは、逆の順番で消す</text>
+</svg>
