@@ -1,0 +1,72 @@
+name: Terraform
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# 何も書かないジョブには、リポジトリを読む権限だけを渡す
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_project_id: ${{ vars.PROJECT_ID }}
+
+jobs:
+  # ---- プルリクエスト：差分を見るだけ ----
+  plan:
+    # フォークからのプルリクエストでは動かさない
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Google Cloudへの認証に使う身分証を受け取る
+    concurrency:
+      group: terraform-plan-${{ github.event.pull_request.number }}
+      cancel-in-progress: true # 古いコミットのplanは止めてよい
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: tf-cicd-plan@${{ vars.PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~> 1.17"
+      - run: terraform fmt -check -diff
+      - run: terraform init -input=false -lockfile=readonly -backend-config="bucket=${TF_VAR_project_id}-tf-cicd-state"
+      - run: terraform validate
+      # 読み取り専用の権限ではロックを取れないので、-lock=false を付ける
+      - run: terraform plan -input=false -lock=false
+
+  # ---- mainへのマージ：実際に反映する ----
+  apply:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: terraform-apply
+      cancel-in-progress: false # applyは途中で止めない
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: tf-cicd-apply@${{ vars.PROJECT_ID }}.iam.gserviceaccount.com
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~> 1.17"
+      - run: terraform init -input=false -lockfile=readonly -backend-config="bucket=${TF_VAR_project_id}-tf-cicd-state"
+      # planをやり直し、そのplanだけを反映する。tfplanはこのジョブの外に出さない
+      - run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+      - run: terraform apply -input=false -lock-timeout=5m tfplan

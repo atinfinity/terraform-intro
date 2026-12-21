@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">キーを使わない認証と、2つのサービスアカウント</text>
+  <text x="30" y="92" font-size="16" fill="#5a5a5a">GitHub Actions</text>
+  <text x="430" y="92" font-size="16" fill="#5a5a5a">Google Cloudの入口（条件で絞る）</text>
+  <text x="850" y="92" font-size="16" fill="#5a5a5a">使えるサービスアカウント</text>
+  <g stroke-width="2">
+    <rect x="30" y="110" width="320" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf"/>
+    <rect x="30" y="270" width="320" height="120" rx="12" fill="#ffffff" stroke="#2f72d4"/>
+    <rect x="30" y="430" width="320" height="100" rx="12" fill="#ececea" stroke="#c9c9bf"/>
+    <rect x="430" y="110" width="340" height="420" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+    <rect x="850" y="110" width="420" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf"/>
+    <rect x="850" y="270" width="420" height="120" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  </g>
+  <text x="54" y="150" font-size="20" font-weight="700">プルリクエスト</text>
+  <text x="54" y="182" font-size="15" font-family="Menlo" fill="#5a5a5a">pull_request</text>
+  <text x="54" y="208" font-size="15" fill="#5a5a5a">自分のリポジトリの中のブランチ</text>
+  <text x="54" y="310" font-size="20" font-weight="700">mainへのマージ</text>
+  <text x="54" y="342" font-size="15" font-family="Menlo" fill="#5a5a5a">push + refs/heads/main</text>
+  <text x="54" y="368" font-size="15" fill="#5a5a5a">マージもpushとして扱われる</text>
+  <text x="54" y="468" font-size="20" font-weight="700">それ以外</text>
+  <text x="54" y="500" font-size="15" fill="#5a5a5a">別のリポジトリ、別のイベントなど</text>
+  <text x="454" y="150" font-size="20" font-weight="700">Workload Identity連携</text>
+  <g font-size="16">
+    <text x="454" y="196">1. 身分証を受け取る</text>
+    <text x="454" y="232">2. 条件を確かめる</text>
+    <text x="474" y="260" font-size="15" fill="#5a5a5a">・自分のリポジトリか</text>
+    <text x="474" y="286" font-size="15" fill="#5a5a5a">・決めたイベントか</text>
+    <text x="454" y="326">3. 短時間だけ使える</text>
+    <text x="474" y="350">認証情報を返す</text>
+  </g>
+  <text x="600" y="488" font-size="17" font-weight="700" fill="#b8661a" text-anchor="middle">条件に合わなければ、ここで止まる</text>
+  <text x="874" y="150" font-size="20" font-weight="700" font-family="Menlo">tf-cicd-plan</text>
+  <text x="874" y="184" font-size="16">状態ファイルとバケットの設定を読む</text>
+  <text x="874" y="210" font-size="15" fill="#5a5a5a">変更はできない</text>
+  <text x="874" y="310" font-size="20" font-weight="700" font-family="Menlo">tf-cicd-apply</text>
+  <text x="874" y="344" font-size="16">状態ファイルを書き、バケットを作る</text>
+  <text x="874" y="370" font-size="15" fill="#5a5a5a">バケットを消す権限は付けない</text>
+  <g stroke="#9a9a90" stroke-width="2">
+    <line x1="352" y1="170" x2="426" y2="170" marker-end="url(#a)"/><line x1="773" y1="170" x2="846" y2="170" marker-end="url(#a)"/>
+    <line x1="352" y1="480" x2="426" y2="480" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  </g>
+  <g stroke="#2f72d4" stroke-width="2.5">
+    <line x1="352" y1="330" x2="426" y2="330" marker-end="url(#b)"/><line x1="773" y1="330" x2="846" y2="330" marker-end="url(#b)"/>
+  </g>
+</svg>
