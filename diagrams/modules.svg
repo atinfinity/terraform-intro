@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">1つのモジュールを、値を変えて2回呼び出す</text>
+
+  <text x="30" y="98" font-size="18" font-weight="700">呼び出す側（main.tf）</text>
+  <rect x="30" y="114" width="350" height="140" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="54" y="152" font-size="18" font-weight="700" font-family="Menlo">module "images"</text>
+  <text x="54" y="190" font-size="15" font-family="Menlo" fill="#5a5a5a">name = "…-images"</text>
+  <text x="54" y="218" font-size="15" font-family="Menlo" fill="#5a5a5a">versioning = true</text>
+  <rect x="30" y="314" width="350" height="140" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="54" y="352" font-size="18" font-weight="700" font-family="Menlo">module "logs"</text>
+  <text x="54" y="390" font-size="15" font-family="Menlo" fill="#5a5a5a">name = "…-logs"</text>
+  <text x="54" y="418" font-size="15" fill="#5a5a5a">versioning は省略</text>
+
+  <text x="490" y="98" font-size="18" font-weight="700">モジュール（modules/bucket）</text>
+  <rect x="490" y="114" width="340" height="340" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <rect x="514" y="138" width="292" height="84" rx="8" fill="#ffffff"/>
+  <text x="534" y="172" font-size="17" font-weight="700">入力変数</text>
+  <text x="534" y="202" font-size="14" font-family="Menlo" fill="#5a5a5a">name, location, versioning</text>
+  <rect x="514" y="242" width="292" height="84" rx="8" fill="#ffffff"/>
+  <text x="534" y="276" font-size="17" font-weight="700">リソース</text>
+  <text x="534" y="306" font-size="14" font-family="Menlo" fill="#5a5a5a">google_storage_bucket.this</text>
+  <rect x="514" y="346" width="292" height="84" rx="8" fill="#ffffff"/>
+  <text x="534" y="380" font-size="17" font-weight="700">出力</text>
+  <text x="534" y="410" font-size="14" font-family="Menlo" fill="#5a5a5a">url</text>
+
+  <text x="940" y="98" font-size="18" font-weight="700">できるもの（Google Cloud）</text>
+  <rect x="940" y="114" width="330" height="140" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="964" y="152" font-size="18" font-weight="700">バケット …-images</text>
+  <text x="964" y="190" font-size="15" fill="#5a5a5a">非公開</text>
+  <text x="964" y="218" font-size="15" fill="#5a5a5a">バージョニングあり</text>
+  <rect x="940" y="314" width="330" height="140" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="964" y="352" font-size="18" font-weight="700">バケット …-logs</text>
+  <text x="964" y="390" font-size="15" fill="#5a5a5a">非公開</text>
+  <text x="964" y="418" font-size="15" fill="#5a5a5a">バージョニングなし（初期値）</text>
+
+  <g stroke="#9a9a90" stroke-width="2" fill="none">
+    <path d="M384,184 L484,184" marker-end="url(#a)"/>
+    <path d="M384,384 L484,384" marker-end="url(#a)"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#5a5a5a">
+    <text x="434" y="172">値を渡す</text>
+    <text x="434" y="372">値を渡す</text>
+  </g>
+  <g stroke="#2f72d4" stroke-width="2.5" fill="none">
+    <path d="M836,184 L934,184" marker-end="url(#b)"/>
+    <path d="M836,384 L934,384" marker-end="url(#b)"/>
+  </g>
+  <rect x="30" y="482" width="1240" height="54" rx="12" fill="#ececea"/>
+  <text x="54" y="516" font-size="17">呼び出す側は、出力を次の形で受け取る：<tspan font-family="Menlo" font-weight="700">module.images.url</tspan>　<tspan font-family="Menlo" font-weight="700">module.logs.url</tspan></text>
+</svg>
