@@ -349,6 +349,7 @@ jobs:
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | `Plugin "google" not found` | `tflint --init` をしていない | `.tflint.hcl` のあるフォルダで `tflint --init` を実行する |
+| `tflint --init` が `403 API rate limit exceeded` で失敗する | GitHubからダウンロードできる回数の上限に達した。Cloud Shellや会社のネットワークのように、ほかの人とIPアドレスを共有していると起きやすい | `rate reset in` に出る時間だけ待って、もう一度実行する |
 | マシンタイプの間違いが出ない | `.tflint.hcl` がない、名前が違う、または `google` のプラグインを書いていない | `ls -a` で名前を確かめる |
 | Trivyが `Variable values were not found` と警告する | `project_id` に値がない | このページではそのままでよい。値によって結果が変わるコードでは、`--tf-vars ファイル名` で渡す |
 | `unzip: command not found` | `unzip` が入っていない（WSLなど） | `sudo apt install unzip` で入れる |
