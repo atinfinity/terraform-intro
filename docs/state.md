@@ -170,4 +170,4 @@ gcloud storage ls
 | `Error 403` で状態ファイルを読めない | バケットに対する権限がない | そのバケットに「Storage オブジェクト管理者」（`roles/storage.objectAdmin`）を付けてもらう。反映には数分かかることがある |
 | `Error acquiring the state lock` | ほかの人や別のターミナルが実行中 | 終わるのを待つ。誰も実行していないと確かめられたときだけ、`terraform force-unlock ロックのID` で外す。IDはエラーに表示される |
 
-ここまでで、入門の一周は終わりです。言葉の意味を見直したいときは[用語集](glossary.md)を、さらに調べたいときは[参考リンク](references.md)を見てください。
+ここまでで、入門の一周は終わりです。次は、[VPCとVMを作る](tutorial-vpc-vm.md)で、複数のリソースをつなげてみましょう。言葉の意味を見直したいときは[用語集](glossary.md)を、さらに調べたいときは[参考リンク](references.md)を見てください。

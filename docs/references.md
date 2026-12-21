@@ -5,6 +5,8 @@
 - [Terraformのドキュメント](https://developer.hashicorp.com/terraform/docs)：全体の入口
 - [インストール](https://developer.hashicorp.com/terraform/install)：OSごとの手順
 - [Terraform言語](https://developer.hashicorp.com/terraform/language)：HCLの書き方
+- [templatefile関数](https://developer.hashicorp.com/terraform/language/functions/templatefile)
+- [terraform graph](https://developer.hashicorp.com/terraform/cli/commands/graph)
 - [変数](https://developer.hashicorp.com/terraform/language/values/variables)：値の渡し方と優先順位
 - [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init)：バックエンドの移行など
 - [gcsバックエンド](https://developer.hashicorp.com/terraform/language/backend/gcs)：状態ファイルをCloud Storageに置く設定
@@ -15,6 +17,8 @@
 - [プロバイダのドキュメント](https://registry.terraform.io/providers/hashicorp/google/latest/docs)：リソースごとの引数と例
 - [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket)
 - [google_storage_bucket_object](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_object)
+- [google_compute_instance](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance)
+- [google_compute_network](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network)
 
 ## Google Cloud公式 { #google-cloud }
 
