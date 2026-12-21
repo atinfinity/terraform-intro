@@ -17,6 +17,8 @@
 | 流れ | fmt | terraform fmt | コードの書式を標準の形にそろえるコマンド |
 | 流れ | graph | terraform graph | リソースの依存関係を、DOTという図の書式で表示するコマンド |
 | 流れ | validate | terraform validate | コードの文法を確かめるコマンド |
+| 流れ | test | terraform test | コードが、自分で決めたルールを守っているかを確かめるコマンド |
+| 流れ | モック（代役） | Mock provider | テストで、本物のプロバイダの代わりをするもの。`mock_provider` で書く |
 | 流れ | 作り直し | Replacement | 一度消して作り直す変更。`plan` では `-/+` と表示され、データが消えることがある |
 | 流れ | -chdir | -chdir | 指定したフォルダに移ってから、Terraformのコマンドを実行するオプション |
 | 流れ | 保存したplan | Saved plan file | `plan -out=ファイル名` で保存した差分。`apply` に渡すと、確認なしで反映される。秘密の値が入ることがあるので、Gitに入れない |

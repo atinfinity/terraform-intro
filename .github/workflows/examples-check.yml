@@ -23,4 +23,9 @@ jobs:
             echo "== ${dir}"
             terraform -chdir="$dir" init -backend=false -input=false
             terraform -chdir="$dir" validate
+            if [ -d "${dir}/tests" ]; then
+              # テストのファイルがないと0件で成功になるので、先に確かめる
+              ls "$dir"/tests/*.tftest.hcl
+              terraform -chdir="$dir" test
+            fi
           done
