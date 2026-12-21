@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">変わるのは状態ファイルだけで、実物はそのまま</text>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <text x="395" y="104">コードに書くこと</text><text x="755" y="104">状態ファイル（記録）</text><text x="1115" y="104">実物（Google Cloud）</text>
+  </g>
+  <g fill="#ffffff" stroke="#c9c9bf" stroke-width="2">
+    <rect x="230" y="124" width="330" height="116" rx="12"/><rect x="230" y="264" width="330" height="116" rx="12"/><rect x="230" y="404" width="330" height="116" rx="12"/>
+  </g>
+  <g fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5">
+    <rect x="590" y="124" width="330" height="116" rx="12"/><rect x="590" y="264" width="330" height="116" rx="12"/><rect x="590" y="404" width="330" height="116" rx="12"/>
+  </g>
+  <g fill="#ffffff" stroke="#2f72d4" stroke-width="2">
+    <rect x="950" y="124" width="330" height="116" rx="12"/><rect x="950" y="264" width="330" height="116" rx="12"/><rect x="950" y="404" width="330" height="116" rx="12"/>
+  </g>
+  <g font-size="23" font-weight="700" font-family="Menlo">
+    <text x="30" y="178">import</text><text x="30" y="318">moved</text><text x="30" y="458">removed</text>
+  </g>
+  <g font-size="15" fill="#5a5a5a">
+    <text x="30" y="206">管理に入れる</text><text x="30" y="346">名前を変える</text><text x="30" y="486">管理から外す</text>
+  </g>
+  <g font-size="16">
+    <text x="252" y="176">実物のIDと、</text><text x="252" y="204">コードの中での名前</text>
+    <text x="252" y="316">前の名前と、</text><text x="252" y="344">新しい名前</text>
+    <text x="252" y="456">外すものの名前と、</text><text x="252" y="484" font-family="Menlo" font-size="15">destroy = false</text>
+    <text x="612" y="190">記録を増やす</text><text x="612" y="330">記録の名前を書き換える</text><text x="612" y="470">記録を消す</text>
+    <text x="972" y="190">変わらない</text><text x="972" y="330">変わらない</text><text x="972" y="470">変わらない（残る）</text>
+  </g>
+</svg>

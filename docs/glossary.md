@@ -37,6 +37,9 @@
 | 書き方 | ルートモジュール | Root module | `terraform` コマンドを実行するフォルダのコード |
 | 書き方 | 子モジュール | Child module | ほかのモジュールから呼び出されるモジュール |
 | 書き方 | source | source | `module` ブロックで、モジュールの場所を指定する引数。変えたら `init` が必要 |
+| 書き方 | lifecycle | lifecycle | リソースごとに、変更や削除の扱い方を決めるブロック |
+| 書き方 | prevent_destroy | prevent_destroy | そのリソースを消す計画をエラーにする設定。ブロックごと消すと効かない |
+| 書き方 | ignore_changes | ignore_changes | 指定した引数の差分を無視する設定 |
 | 状態 | 状態ファイル | State (tfstate) | Terraformが作ったものの記録。秘密の値が入ることがあるので、Gitに入れない |
 | 状態 | バックエンド | Backend | 状態ファイルの置き場所の設定。Cloud Storageなら `backend "gcs"` |
 | 状態 | ロック | State locking | 同時に変更されないよう、実行中は状態ファイルを1人だけが使えるようにする仕組み |
@@ -44,6 +47,9 @@
 | 状態 | ロックファイル | Dependency lock file | 選ばれたプロバイダのバージョンの記録（`.terraform.lock.hcl`）。状態のロックとは別のもので、Gitに入れる |
 | 状態 | prefix | prefix | `gcs` バックエンドで、バケットの中の状態ファイルの置き場所を分ける指定 |
 | 状態 | workspace | CLI workspace | 1つのフォルダで、複数の状態ファイルを切り替える機能。HCP Terraformのworkspaceとは別のもの |
+| 状態 | インポート（取り込み） | Import | すでにある実物を、Terraformの管理に入れること。`import` ブロックで書く |
+| 状態 | movedブロック | moved block | リソースの名前が変わったことを伝える書き方。作り直しを防ぐ |
+| 状態 | removedブロック | removed block | リソースを管理から外す書き方。`destroy = false` を付けると実物は残る |
 | Google Cloud | プロジェクト | Project | リソースや料金をまとめる単位 |
 | Google Cloud | バケット | Bucket | Cloud Storageで、ファイルを入れる入れ物。名前は世界で一意 |
 | Google Cloud | オブジェクト | Object | バケットに置いたファイル |
