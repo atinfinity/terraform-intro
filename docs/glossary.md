@@ -21,6 +21,7 @@
 | 書き方 | ブロック | Block | `resource "種類" "名前" { ... }` のような、設定のまとまり |
 | 書き方 | 引数 | Argument | ブロックの中の `名前 = 値` |
 | 書き方 | 変数 | Input variable | 外から受け取る値。`variable` で定義し、`var.名前` で使う |
+| 書き方 | sensitive | sensitive | 値を画面に出さない指定。状態ファイルには値がそのまま残る |
 | 書き方 | ローカル値 | Local value | コードの中で使う値に付けた名前。`locals` で定義し、`local.名前` で使う |
 | 書き方 | 出力 | Output value | 作ったあとに取り出す値。`output` で定義する |
 | 書き方 | 参照 | Reference | ほかのブロックの値を使うこと。作る順番もここから決まる |
@@ -34,6 +35,8 @@
 | Google Cloud | プロジェクト | Project | リソースや料金をまとめる単位 |
 | Google Cloud | バケット | Bucket | Cloud Storageで、ファイルを入れる入れ物。名前は世界で一意 |
 | Google Cloud | オブジェクト | Object | バケットに置いたファイル |
+| Google Cloud | バージョニング | Object Versioning | 上書きや削除をしても、前の版のオブジェクトを残す設定 |
+| Google Cloud | ロール | Role | 権限をまとめたもの。ユーザーやサービスアカウントに付ける |
 | Google Cloud | ラベル | Label | リソースに付ける、分類用の名前と値の組 |
 | Google Cloud | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
 | Google Cloud | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | Terraformなどのプログラムが自動で探して使う認証情報 |

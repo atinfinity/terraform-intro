@@ -117,6 +117,8 @@ echo $TF_VAR_project_id   # 自分のプロジェクトIDが出ることを確�
 terraform plan
 ```
 
+`echo` で何も出ない、または別のプロジェクトIDが出たら、[プロジェクトの設定](setup.md#gcloud)からやり直してください。
+
 作られるものが `+` 付きで並び、最後にまとめが出ます。まだ何も作られていません。
 
 ```text
@@ -175,7 +177,7 @@ terraform plan
 
 !!! warning "-/+ が出たら、いったん止まる"
 
-    変更の内容によっては、作り直しになります。たとえばバケットの `location` はあとから変えられないので、書き換えると `-/+` と `forces replacement` が表示されます。作り直すと**中のデータは消えます**。`yes` と答える前に、`-` や `-/+` がないかを必ず見てください。
+    変更の内容によっては、作り直しになります。たとえばバケットの `location` を書き換えると、`-/+` と `forces replacement` が表示されます。作り直しでは、元のリソースにあった**データが失われることがあります**（中身のあるバケットは、初期設定ではエラーで止まります）。`yes` と答える前に、`-` や `-/+` がないかを必ず見てください。
 
 ## ステップ6：手で変えて、ずれを見る { #drift }
 
@@ -220,12 +222,13 @@ gcloud storage ls   # PROJECT_ID-tf-first がなければよい
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
-| `var.project_id` の入力を求められる | `TF_VAR_project_id` が未設定。Cloud Shellを開き直すと消える | ステップ3の `export` をもう一度実行する |
+| `var.project_id` の入力を求められる | `TF_VAR_project_id` が未設定。Cloud Shellを開き直すと消える | [プロジェクトの設定](setup.md#gcloud)を確かめてから、ステップ3の `export` をもう一度実行する |
 | `could not find default credentials` | 手元のPCで、Terraform用の認証をしていない | `gcloud auth application-default login` を実行する（[準備](setup.md#auth)） |
 | `Error 403` で権限がないと出る | 別のプロジェクトを指している、またはロールが足りない | `echo $TF_VAR_project_id` で確かめる。合っていれば、プロジェクトの管理者にロールを頼む |
 | `Error 403` で課金について出る | プロジェクトの課金が無効 | コンソールの「お支払い」で、請求先アカウントを結び付ける |
 | `Error 409` で作れない | 同じ名前のバケットがすでにある | `name` の `tf-first` を別の文字に変える |
 | `destroy` がバケットで失敗する | 手で置いたファイルなどが、バケットに残っている | 必要なファイルがないか確かめ、`gcloud storage rm` で消してからやり直す |
+| `init` でバックエンドのエラーが出る | [状態ファイル](state.md#remote)のページで足した `backend "gcs"` が残っている | [元に戻す手順](state.md#back-to-local)を行う |
 | `Error acquiring the state lock` | 別のターミナルで `terraform` が動いている | 先の処理が終わるのを待つ |
 
 次は、使ったコードの書き方を[HCLの基本](hcl.md)で整理しましょう。

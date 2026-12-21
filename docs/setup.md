@@ -69,6 +69,24 @@ gcloud config set project PROJECT_ID
 gcloud services enable storage.googleapis.com
 ```
 
+Cloud Shellで承認を求める画面が出たら、「承認」を押します。
+
+!!! warning "Cloud Shellを開き直したら、設定し直す"
+
+    Cloud Shellでは、`gcloud config set` の設定や `export` した変数は、そのタブだけのものです。開き直したら、続きを始める前に次を実行してください。
+
+    ```bash
+    # PROJECT_ID は自分のプロジェクトIDに置き換える
+    gcloud config set project PROJECT_ID
+    export TF_VAR_project_id=$(gcloud config get project)
+    echo "$TF_VAR_project_id"   # 自分のプロジェクトIDが出ればよい
+
+    # Terraformを自分でホームディレクトリに入れた場合だけ
+    export PATH="$HOME/bin:$PATH"
+    ```
+
+    `TF_VAR_project_id` は、次のチュートリアルで使う変数です。
+
 ## 4. 手元のPCなら、認証する { #auth }
 
 Cloud Shellでは、この手順はいりません。手元のPCでは、Terraformが使う認証情報を作ります。

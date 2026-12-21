@@ -58,7 +58,12 @@ Gitで管理するフォルダには、次の `.gitignore` を置きます。
 cd ~/tf-first
 export TF_VAR_project_id=$(gcloud config get project)
 STATE_BUCKET="${TF_VAR_project_id}-tfstate"
+echo "$STATE_BUCKET"
+```
 
+`自分のプロジェクトID-tfstate` と出ることを確かめます。`-tfstate` だけ、または別のプロジェクトIDが出たら、[プロジェクトの設定](setup.md#gcloud)からやり直してください。
+
+```bash
 # インターネットに公開できない設定で作る
 gcloud storage buckets create "gs://${STATE_BUCKET}" \
   --location=us-central1 \
@@ -108,6 +113,10 @@ rm -f terraform.tfstate terraform.tfstate.backup
 
 書き足したあとのコードは、[examples/remote-state](https://github.com/atinfinity/terraform-intro/tree/main/examples/remote-state)にあります。
 
+!!! note "2台目の環境で使うとき"
+
+    別のPCなどでは、同じコードを用意して、`terraform init -backend-config="bucket=バケット名"` を実行します。状態はすでにバケットにあるので、`-migrate-state` は付けません。同じフォルダで `init` をやり直すときは、`-backend-config` も省略できます。
+
 !!! note "prefixは構成ごとに変える"
 
     1つのバケットに、複数の構成の状態ファイルを置けます。そのときは `prefix` を構成ごとに変えます。同じ `prefix` を使うと、別の構成の記録を上書きしたり、リソースを消そうとしたりします。
@@ -116,19 +125,41 @@ rm -f terraform.tfstate terraform.tfstate.backup
 
 **順番が大切です。** 先にTerraformで作ったものを消し、最後に状態ファイルのバケットを消します。
 
+まず、Terraformで作ったものを消します。Cloud Shellを開き直した場合に備えて、変数も設定し直します。
+
 ```bash
-# 1. Terraformで作ったものを消す
+cd ~/tf-first
+export TF_VAR_project_id=$(gcloud config get project)
+STATE_BUCKET="${TF_VAR_project_id}-tfstate"
+
 terraform destroy
+```
 
-# 2. 状態ファイル用のバケットを、中身ごと消す（元に戻せないので名前を確かめる）
+`Destroy complete!` と出たら、次に消すバケットの名前を確かめます。
+
+```bash
 echo "gs://${STATE_BUCKET}"
-gcloud storage rm --recursive "gs://${STATE_BUCKET}"
+```
 
-# 3. 残っていないことを確かめる
+!!! danger "名前を確かめるまで、先に進まない"
+
+    `gs://自分のプロジェクトID-tfstate` と出ることを確かめます。`gs://` だけのまま削除のコマンドを実行すると、**プロジェクトのすべてのバケットが消える**おそれがあります。
+
+名前が正しければ、状態ファイル用のバケットを中身ごと消します。変数が空のときは、`:?` の働きでエラーになって止まります。
+
+```bash
+gcloud storage rm --recursive "gs://${STATE_BUCKET:?STATE_BUCKETが空です}"
+```
+
+最後に、残っていないことを確かめます。
+
+```bash
 gcloud storage ls
 ```
 
-もう一度最初のチュートリアルを試すなら、`main.tf` から `backend "gcs"` のブロックを消し、`rm -rf .terraform` を実行してから `terraform init` します。
+### 5. 手元に置く形に戻す { #back-to-local }
+
+もう一度最初のチュートリアルを試すなら、片付けたあとに、`main.tf` から `backend "gcs"` のブロックを消し、`rm -rf .terraform` を実行してから `terraform init` します。
 
 ## よくあるつまずき { #troubleshooting }
 
@@ -137,6 +168,6 @@ gcloud storage ls
 | `Backend initialization required` | `backend` を書き換えたあと、`init` していない | 状態を移すなら `terraform init -migrate-state` を、バケット名も付けて実行する |
 | `init` で `bucket` の入力を求められる | `-backend-config` を付けていない | バケット名を入力するか、付けて実行し直す |
 | `Error 403` で状態ファイルを読めない | バケットに対する権限がない | そのバケットに「Storage オブジェクト管理者」（`roles/storage.objectAdmin`）を付けてもらう。反映には数分かかることがある |
-| `Error acquiring the state lock` | ほかの人や別のターミナルが実行中 | 終わるのを待つ。誰も実行していないと確かめられたときだけ、`terraform force-unlock` で外す |
+| `Error acquiring the state lock` | ほかの人や別のターミナルが実行中 | 終わるのを待つ。誰も実行していないと確かめられたときだけ、`terraform force-unlock ロックのID` で外す。IDはエラーに表示される |
 
 ここまでで、入門の一周は終わりです。言葉の意味を見直したいときは[用語集](glossary.md)を、さらに調べたいときは[参考リンク](references.md)を見てください。
