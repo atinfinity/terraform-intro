@@ -209,7 +209,14 @@ module.logs.google_storage_bucket.this
 
 [Terraform Registry](https://registry.terraform.io/browse/modules)では、プロバイダのほかに、公開されたモジュールも探せます。ここでは、Google Cloudの公式ドキュメントの例にも出てくる `terraform-google-modules` の中から、[バケット用のモジュール](https://registry.terraform.io/modules/terraform-google-modules/cloud-storage/google/12.4.1/submodules/simple_bucket)を使います。
 
-`registry.tf` という名前で、`main.tf` と同じ場所に保存します。
+Cloud Shellを開き直した場合は、先に[プロジェクトの設定](setup.md#gcloud)をやり直し、次を実行してください。
+
+```bash
+cd ~/tf-modules
+export TF_VAR_project_id=$(gcloud config get project)
+```
+
+次のコードを `registry.tf` という名前で、`main.tf` と同じ場所に保存します。
 
 ```hcl
 # ---- 公開モジュールを、バージョンを固定して呼び出す ----
@@ -243,25 +250,24 @@ terraform plan
 | --- | --- |
 | `module` ブロックを足した（自作でも公開でも） | 必要 |
 | `source` や `version` を変えた | 必要 |
-| 自作モジュールの中の、変数やリソースを直した | 不要 |
+| 自作モジュールの中の、変数やリソースを直した | 不要（新しいプロバイダや `module` ブロックを足したときは必要） |
 
 ### バージョンを固定する { #version }
 
-`version` を省くと、ダウンロードするときの最新版が入ります。別のPCやCIで `init` したときに違う版が入り、思わぬ変更や作り直しが起きかねません。
+`version` を省くと、ダウンロードするときの最新版が入ります。別のPCで `init` したときに違う版が入り、思わぬ変更や作り直しが起きかねません。
 
 | 書き方 | 使われる版 |
 | --- | --- |
 | `"12.4.1"` | 12.4.1だけ |
-| `"~> 12.4.1"` | 12.4.1以上、12.5.0未満 |
 | `"~> 12.4"` | 12.4.0以上、13.0.0未満 |
 
-外部のモジュールは、`"12.4.1"` のように**1つの版に固定する**と確実です。ロックファイル（`.terraform.lock.hcl`）が記録するのはプロバイダの版だけで、**モジュールの版は記録しません**。
+外部のモジュールは、`"12.4.1"` のように**1つの版に固定する**と確実です。ロックファイル（`.terraform.lock.hcl`）が記録するのはプロバイダの版だけで、**モジュールの版は記録しません**。なお、固定されるのは指定したモジュールだけです。その中で呼ばれる別のモジュールの版までは固定されません。
 
 版を上げるときは、変更履歴を読んで `version` を書き換えます。そのあと `terraform init` と `terraform plan` を実行し、`-` や `-/+` がないかを確かめます。
 
 !!! warning "使う前に中身を見る"
 
-    公開モジュールは、誰でも公開できます。Registryのページからソースコードを開き、公開者、更新の時期、何が作られるかを確かめましょう。初期値が自分に合うとも限りません。今回のモジュールも、公開を防ぐ設定は初期値では `enforced` でないため、自分で指定しています。
+    公開モジュールは、誰でも公開できます。Registryのページからソースコードを開き、公開者、更新の時期、何が作られるかを確かめましょう。初期値が自分に合うとも限りません。今回のモジュールも、公開を防ぐ設定は初期値では `enforced` でないため、自分で指定しています。また、上書きや削除の前の版を残すバージョニングは、初期値で有効です。
 
 `version` は、Registryのモジュールでだけ使えます。`./` で始まる自作モジュールには書けません。
 
@@ -296,7 +302,7 @@ echo "$TF_VAR_project_id"   # apply したときと同じプロジェクトIDか
 terraform destroy
 ```
 
-`Plan: 0 to add, 0 to change, 3 to destroy.` と出て、消えるのが `tf-mod-` の付く3つのバケットだけであることを確かめます。よければ `yes` と入力します。公開モジュールを試していなければ、2つです。
+`Plan: 0 to add, 0 to change, 3 to destroy.` と出て、消えるのが `tf-mod-` の付く3つのバケットだけであることを確かめます。よければ `yes` と入力します。公開モジュールを試していなければ、2つです。`Module not installed` と出たら、`terraform init` を実行してからやり直します。
 
 ```bash
 terraform state list   # 何も出なければよい
@@ -311,10 +317,10 @@ gcloud storage ls      # tf-mod- の付くバケットがなければよい
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
-| `Module not installed`、`Module version requirements have changed` | `module` ブロックを足した、または `version` を変えたあと、`init` していない | `terraform init` を実行する |
+| `Module not installed`、`Module source has changed`、`Module version requirements have changed` | `module` ブロックを足した、または `source` や `version` を変えたあと、`init` していない | `terraform init` を実行する |
 | `Unreadable module directory` | `source` のパスが違う | `./modules/bucket` と、実際のフォルダを見比べる |
 | `Missing required argument` | `default` のない変数に、値を渡していない | `module` ブロックに、足りない引数を書く |
 | `Unsupported argument` | モジュールにない変数名を書いた | モジュールの `variables.tf`、またはRegistryの「Inputs」を確かめる |
 | `Unsupported attribute` | モジュールの `output` にない値を参照した | モジュールの `outputs.tf` に足す |
 | `TF_VAR_name` を設定しても、モジュールに届かない | 環境変数や `tfvars` は、ルートモジュールの変数にだけ届く | ルートで変数を定義し、`module` ブロックで渡す |
-| `Error 409` で作れない | 同じ名前のバケットがすでにある | 名前の `tf-mod` を別の文字に変える |
+| `Error 409` で作れない | 同じ名前のバケットがすでにある | ぶつかった名前だけを変える（例：`tf-mod-images` → `tf-mod-images-2`） |
