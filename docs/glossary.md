@@ -17,6 +17,8 @@
 | 流れ | fmt | terraform fmt | コードの書式を標準の形にそろえるコマンド |
 | 流れ | graph | terraform graph | リソースの依存関係を、DOTという図の書式で表示するコマンド |
 | 流れ | validate | terraform validate | コードの文法を確かめるコマンド |
+| 流れ | console | terraform console | 式を1行ずつ打って、結果を確かめるコマンド |
+| 流れ | 静的チェック | Static analysis | コードを動かさずに読んで、間違いや危ない設定を見つけること。TFLintやTrivyを使う |
 | 流れ | test | terraform test | コードが、自分で決めたルールを守っているかを確かめるコマンド |
 | 流れ | モック（代役） | Mock provider | テストで、本物のプロバイダの代わりをするもの。`mock_provider` で書く |
 | 流れ | 作り直し | Replacement | 一度消して作り直す変更。`plan` では `-/+` と表示され、データが消えることがある |
@@ -34,6 +36,8 @@
 | 書き方 | depends_on | depends_on | 参照で表せない依存関係を、手で足す指定 |
 | 書き方 | templatefile | templatefile | ひな形のファイルに値を埋め込み、文字列にする関数 |
 | 書き方 | for_each | for_each | 集まりの要素ごとに、リソースを1つずつ作る指定 |
+| 書き方 | count | count | 個数を指定して、同じリソースを並べる指定。番号で区別する |
+| 書き方 | for式 | for expression | リストやマップから、新しい集まりを作る式 |
 | 書き方 | tfvarsファイル | Variable definitions file | 変数の値を書くファイル。`terraform.tfvars` は自動で読み込まれる |
 | 書き方 | モジュール | Module | リソースのまとまりに入力変数と出力を付けて、部品として使い回すしくみ。`module` ブロックで呼び出す |
 | 書き方 | ルートモジュール | Root module | `terraform` コマンドを実行するフォルダのコード |

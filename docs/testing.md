@@ -280,4 +280,4 @@ Gitに入れる前に、[状態ファイル](state.md#rules)のページにあ�
 | `could not find default credentials` | `mock_provider` がなく、本物のプロバイダを使おうとした | テストのファイルに `mock_provider "google" {}` を書く |
 | `Success! 0 passed, 0 failed.` と出る | テストのファイルが見つからない | `tests` フォルダの中にあり、名前が `.tftest.hcl` で終わっているか確かめる |
 
-次は、[CI/CDでplanとapply](tutorial-cicd.md)に進みましょう。こちらは課金の設定が必要で、[インストールと準備](setup.md)と[状態ファイル](state.md)を済ませていることが前提です。
+次は、危ない設定を自動で見つける[静的チェック](static-check.md)を試しましょう。こちらも課金なしで試せます。

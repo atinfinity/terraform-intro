@@ -20,6 +20,9 @@ nav = [
   ] },
   { "しくみを知る" = [
     { "HCLの基本" = "hcl.md" },
+    { "式と関数をterraform consoleで試す" = "expressions.md" },
+    { "同じものを複数作る" = "for-each.md" },
+    { "エラーメッセージの読み方" = "errors.md" },
     { "状態ファイル" = "state.md" },
   ] },
   { "実践する" = [
@@ -28,6 +31,7 @@ nav = [
     { "環境の分け方" = "environments.md" },
     { "既存リソースの取り込みと名前変更" = "refactoring.md" },
     { "terraform testでコードを確かめる" = "testing.md" },
+    { "静的チェック：TFLintとTrivy" = "static-check.md" },
     { "チュートリアル：CI/CDでplanとapply" = "tutorial-cicd.md" },
   ] },
   { "資料" = [
