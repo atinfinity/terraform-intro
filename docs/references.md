@@ -31,6 +31,11 @@
 - [google_compute_instance](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance)
 - [google_compute_network](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network)
 
+## 手元で試せるプロバイダ { #local-providers }
+
+- [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file)：手元にファイルを作る
+- [random_pet](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet)：ランダムな名前を作る
+
 ## Google Cloud公式 { #google-cloud }
 
 - [Google CloudのTerraformドキュメント](https://docs.cloud.google.com/docs/terraform)

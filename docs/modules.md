@@ -22,7 +22,7 @@
 
 自作のモジュールで2つ、公開されているモジュールで1つ、合計3つの空のバケット（`PROJECT_ID-tf-mod-用途`）を作り、最後に消します。ファイルは置かないので、保存の料金はかかりません。操作の回数も、ほかで使い切っていなければ無料枠に収まります。
 
-コードの全体は[examples/modules](https://github.com/atinfinity/terraform-intro/tree/main/examples/modules)にあります。先に[最初のチュートリアル](tutorial-first-bucket.md)を済ませておいてください。
+コードの全体は[examples/modules](https://github.com/atinfinity/terraform-intro/tree/main/examples/modules)にあります。先に[最初のバケットを作る](tutorial-first-bucket.md)チュートリアルを済ませておいてください。
 
 ## モジュールを作る { #create }
 

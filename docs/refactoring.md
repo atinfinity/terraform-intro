@@ -2,7 +2,7 @@
 
 コンソールや `gcloud` で作ったものも、あとからTerraformの管理に入れられます。コードの中での名前を変えたり、実物を残したまま管理から外したりもできます。
 
-このページでは、手で作ったバケットを使って順に試します。[最初のチュートリアル](tutorial-first-bucket.md)と[状態ファイル](state.md)を先に読んでおいてください。所要時間は30〜40分程度です。
+このページでは、手で作ったバケットを使って順に試します。[最初のバケットを作る](tutorial-first-bucket.md)チュートリアルと[状態ファイル](state.md)を先に読んでおいてください。所要時間は30〜40分程度です。
 
 <figure markdown="span">
   ![import、moved、removedの3つのブロックの比較。importは記録を増やし、movedは記録の名前を書き換え、removedは記録を消す。どれも実物は変わらない](images/refactoring-blocks.png){ .diagram }

@@ -1,5 +1,9 @@
 # インストールと準備
 
+!!! tip "課金の設定がまだなら"
+
+    Terraformを入れるだけで、課金もGoogle Cloudの準備もなしに流れを一周できる[チュートリアル](tutorial-local.md)があります。その場合は、このページの[2. Terraformを入れる](#install)だけで足ります。
+
 Terraformを動かす場所は、**Cloud Shell**と**手元のPC**のどちらでもかまいません。初めてなら、認証の準備がいらないCloud Shellがおすすめです。
 
 | | Cloud Shell | 手元のPC |
