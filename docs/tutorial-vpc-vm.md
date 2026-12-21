@@ -1,6 +1,6 @@
 # チュートリアル：VPCとVMを作る
 
-VPCネットワーク・サブネット・ファイアウォールルール・VMの4つを、1つの構成で作ります。リソースどうしの**依存関係**と、起動スクリプトに値を渡す方法を学びます。所要時間は30〜40分程度です。
+VPCネットワーク・サブネット・ファイアウォールルール・VMの4つを、1つの構成で作ります。リソースどうしの**依存関係**と、起動スクリプト（VMの起動時に自動で実行されるスクリプト）に値を渡す方法を学びます。所要時間は30〜40分程度です。
 
 <figure markdown="span">
   ![ブラウザからのHTTPが、VPCネットワークtf-netのファイアウォールルールtf-allow-httpを通り、サブネットtf-subnetの中のVM tf-webに届く構成図](images/vpc-vm.png){ .diagram }
@@ -12,13 +12,13 @@ VPCネットワーク・サブネット・ファイアウォールルール・VM
 | VPCネットワーク | `tf-net` | Google Cloudの中に作る、自分専用のネットワーク |
 | サブネット | `tf-subnet` | ネットワークの中の、IPアドレスの範囲（`10.0.1.0/24`） |
 | ファイアウォールルール | `tf-allow-http` | HTTP（80番ポート）の通信だけを通す |
-| VM | `tf-web` | nginxでWebページを表示する。us-central1-aのe2-micro |
+| VM | `tf-web` | nginxでWebページを表示する。ゾーン（リージョンの中の区画）は `us-central1-a`、大きさはe2-micro |
 
 !!! warning "少額の料金がかかります"
 
-    e2-microのVMと標準永続ディスクは、us-central1なら無料枠の対象です（VMは1台を1か月動かす分まで）。ただし、**外部IPアドレス**は無料枠の一覧に含まれず、VMで使っている間は1時間あたり0.005ドルです（[ネットワークの料金](https://cloud.google.com/vpc/network-pricing)）。数時間なら数円ですが、消し忘れると1か月で500円を超えることがあります。終わったら必ず[片付け](#cleanup)まで進めてください。
+    e2-microのVMと標準永続ディスクは、us-central1なら無料枠の対象です（VMは1台を1か月動かす分まで）。ただし、**外部IPアドレス**（インターネットから届くIPアドレス）は無料枠の一覧に含まれず、VMで使っている間は1時間あたり0.005ドルです（[ネットワークの料金](https://cloud.google.com/vpc/network-pricing)）。数時間なら数円ですが、消し忘れると1か月で500円を超えることがあります。終わったら必ず[片付け](#cleanup)まで進めてください。
 
-先に[最初のバケットを作る](tutorial-first-bucket.md)と[HCLの基本](hcl.md)を読んでおくと、スムーズです。
+[インストールと準備](setup.md)がまだなら、先に済ませてください。[最初のバケットを作る](tutorial-first-bucket.md)と[HCLの基本](hcl.md)を読んでおくと、スムーズです。
 
 ## ステップ1：準備する { #prepare }
 
@@ -37,7 +37,8 @@ gcloud services enable compute.googleapis.com
 
 ```bash
 git clone https://github.com/atinfinity/terraform-intro.git ~/terraform-intro
-cp -r ~/terraform-intro/examples/vpc-vm ~/tf-vm
+mkdir -p ~/tf-vm
+cp -r ~/terraform-intro/examples/vpc-vm/. ~/tf-vm/
 cd ~/tf-vm && ls
 ```
 
@@ -86,7 +87,7 @@ resource "google_compute_firewall" "http" {
 
 サブネットとファイアウォールルールの `network` は、どちらも `google_compute_network.main.id` を**参照**しています。「このネットワークの中に作る」という意味です。
 
-ファイアウォールルールの `source_ranges = ["0.0.0.0/0"]` は「どこからでも」を表します。公開するWebページなので、こうしています。新しく作ったVPCネットワークは、外から入る通信を初めはすべて止めます。SSH（22番ポート）を通すルールは作らないので、このVMにはSSHで入れません。
+ファイアウォールルールの `source_ranges = ["0.0.0.0/0"]` は「どこからでも」を表します。公開するWebページなので、こうしています。新しく作ったVPCネットワークは、外から入る通信を初めはすべて止め、外へ出る通信は通します。SSH（22番ポート）を通すルールは作らないので、このVMにはSSHで入れません。
 
 ### VM（vm.tf） { #vm }
 
@@ -255,7 +256,7 @@ gcloud compute networks list    # tf-net がなければよい
 
 !!! danger "destroyの前にフォルダを消さない"
 
-    `~/tf-vm` には状態ファイルが入っています。先に消すと `terraform destroy` で片付けられなくなり、外部IPなどの料金がかかり続けます。その場合は、次の順番で手で消します。
+    `~/tf-vm` には状態ファイルが入っています。先に消すと `terraform destroy` で片付けられなくなり、外部IPなどの料金がかかり続けます。その場合は、次の順番で手で消します。`zone` を変えていたら、`--zone` も同じ値にします。ゾーンは `gcloud compute instances list` で確かめられます。
 
     ```bash
     gcloud compute instances delete tf-web --zone=us-central1-a
@@ -269,6 +270,7 @@ gcloud compute networks list    # tf-net がなければよい
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | `git clone` で `already exists` と出る | 前にコピーしたフォルダがある | `git -C ~/terraform-intro pull` で新しくしてから、`cp` に進む |
+| `var.project_id` の入力を求められる | Cloud Shellを開き直して、変数が消えた | [プロジェクトの設定](setup.md#gcloud)をやり直し、`cd ~/tf-vm` と `export TF_VAR_project_id=$(gcloud config get project)` を実行する。ステップ5まで進んでいたら、`TF_VAR_message` も設定し直す |
 | `Compute Engine API has not been used` と出る | APIが有効になっていない | ステップ1の `gcloud services enable` を実行し、数分待ってからやり直す |
 | `already exists`（`Error 409`）で作れない | 同じ名前のリソースがすでにある | 前回の片付け漏れなら、上の手で消す手順を行う |
 | `ZONE_RESOURCE_POOL_EXHAUSTED` と出る | そのゾーンの空きが足りない | 時間をおくか、`vm.tf` の `zone` の `-a` を `-b` に変えて `apply` し直す |

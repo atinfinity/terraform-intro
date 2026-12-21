@@ -43,6 +43,9 @@
 | Google Cloud | ロール | Role | 権限をまとめたもの。ユーザーやサービスアカウントに付ける |
 | Google Cloud | VPCネットワーク | VPC network | Google Cloudの中に作る、自分専用のネットワーク |
 | Google Cloud | サブネット | Subnet | VPCネットワークの中の、IPアドレスの範囲。リージョンごとに作る |
+| Google Cloud | ゾーン | Zone | リージョンの中の区画。VMはどれか1つのゾーンに作る |
+| Google Cloud | 外部IPアドレス | External IP address | インターネットから届くIPアドレス。VMで使っている間は料金がかかる |
+| Google Cloud | 起動スクリプト | Startup script | VMの起動時に自動で実行されるスクリプト |
 | Google Cloud | ファイアウォールルール | Firewall rule | どの通信を通すかを決める設定 |
 | Google Cloud | ネットワークタグ | Network tag | VMに付ける札。ファイアウォールルールの対象を選ぶのに使う |
 | Google Cloud | ラベル | Label | リソースに付ける、分類用の名前と値の組 |
