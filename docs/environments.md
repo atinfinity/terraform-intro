@@ -13,7 +13,7 @@
 
 <figure markdown="span">
   ![共通のコードmodules/appを、開発用のenvs/devと本番用のenvs/prodの両方のフォルダから呼び出す図。各フォルダは自分のterraform.tfvarsを持ち、それぞれ別のプロジェクトにアプリのバケットを作り、状態ファイルも別々に記録する](images/environments.png){ .diagram }
-  <figcaption>おすすめの分け方。どちらかを操作しても、もう一方の状態やリソースには触れない</figcaption>
+  <figcaption>おすすめの分け方。どちらかを操作しても、もう一方の状態やリソースは変わらない</figcaption>
 </figure>
 
 ## フォルダとworkspaceの使い分け { #folder-or-workspace }
@@ -147,7 +147,7 @@ versioning = false
 Google Cloudでは、環境ごとに**プロジェクトも分ける**のがおすすめです。
 
 - **権限**：開発用では広めに、本番用では必要な人だけにロールを付けられる
-- **影響の範囲**：初期設定では、ほかのプロジェクトのリソースには触れられない
+- **影響の範囲**：ロールをプロジェクトごとに付ければ、権限のないプロジェクトのリソースは変更できない
 - **料金**：環境ごとの費用がわかる
 
 `terraform.tfvars` の `project_id` に、それぞれのプロジェクトIDを書けば、コードは同じまま別のプロジェクトに作れます。
@@ -166,6 +166,8 @@ cd ~/terraform-intro/examples/environments
 cp envs/dev/terraform.tfvars.example envs/dev/terraform.tfvars
 cp envs/prod/terraform.tfvars.example envs/prod/terraform.tfvars
 ```
+
+`git clone` が「already exists」で止まったら、前に取得したフォルダが残っています。`git -C ~/terraform-intro pull` で最新にして、続きへ進んでください。
 
 `nano envs/dev/terraform.tfvars` のように開き、**両方のファイル**の `PROJECT_ID` を、自分の練習用プロジェクトのIDに書き換えます。
 
@@ -190,16 +192,27 @@ gcloud storage buckets create "gs://${STATE_BUCKET}" \
 gcloud storage buckets update "gs://${STATE_BUCKET}" --versioning
 ```
 
+!!! note "Cloud Shellを開き直したとき"
+
+    変数や今いるフォルダは、タブを開き直すと元に戻ります。[プロジェクトの設定](setup.md#gcloud)をやり直してから、次を実行して続けてください。
+
+    ```bash
+    cd ~/terraform-intro/examples/environments
+    PROJECT_ID=$(gcloud config get project)
+    STATE_BUCKET="${PROJECT_ID:?プロジェクトが未設定です}-tfstate-env"
+    echo "$STATE_BUCKET"
+    ```
+
 ### 3. 開発環境だけに作る { #apply-dev }
 
 `-chdir` は、指定したフォルダに移ってから実行するオプションです。どの環境を操作するかが、コマンドに必ず表れます。
 
 ```bash
-terraform -chdir=envs/dev init -backend-config="bucket=${STATE_BUCKET}"
+terraform -chdir=envs/dev init -backend-config="bucket=${STATE_BUCKET:?STATE_BUCKETが空です}"
 terraform -chdir=envs/dev plan
 ```
 
-バケットの名前が `-dev-app` で終わり、`Plan: 1 to add, 0 to change, 0 to destroy.` と出ることを確かめてから、反映します。
+バケットの名前が `自分のプロジェクトID-dev-app` で、`Plan: 1 to add, 0 to change, 0 to destroy.` と出ることを確かめてから、反映します。
 
 ```bash
 terraform -chdir=envs/dev apply
@@ -208,17 +221,20 @@ terraform -chdir=envs/dev apply
 ### 4. 本番環境にも作る { #apply-prod }
 
 ```bash
-terraform -chdir=envs/prod init -backend-config="bucket=${STATE_BUCKET}"
+terraform -chdir=envs/prod init -backend-config="bucket=${STATE_BUCKET:?STATE_BUCKETが空です}"
 terraform -chdir=envs/prod plan
 ```
 
-開発用のバケットがもうあるのに、本番でも `1 to add` と出ます。状態ファイルが別なので、開発用のバケットは差分に出てきません。名前が `-prod-app` で終わり、`versioning` の `enabled` が `true` であることを確かめて、反映します。
+開発用のバケットがもうあるのに、本番でも `1 to add` と出ます。状態ファイルが別なので、開発用のバケットは差分に出てきません。名前が `自分のプロジェクトID-prod-app` で、`versioning` の `enabled` が `true` であることを確かめて、反映します。
 
 ```bash
 terraform -chdir=envs/prod apply
+```
 
-# 状態ファイルが環境ごとにあることを確かめる
-gcloud storage ls "gs://${STATE_BUCKET}/environments/**"
+終わったら、状態ファイルが環境ごとにあることを確かめます。
+
+```bash
+gcloud storage ls "gs://${STATE_BUCKET:?STATE_BUCKETが空です}/environments/**"
 ```
 
 `environments/dev/default.tfstate` と `environments/prod/default.tfstate` の2つが出れば成功です。
@@ -230,6 +246,9 @@ gcloud storage ls "gs://${STATE_BUCKET}/environments/**"
 ```bash
 cd ~/terraform-intro/examples/environments
 terraform -chdir=envs/dev destroy
+```
+
+```bash
 terraform -chdir=envs/prod destroy
 ```
 
@@ -260,9 +279,9 @@ gcloud storage ls   # -dev-app、-prod-app、-tfstate-env のバケットがな�
 | `terraform workspace show` | 今のworkspaceの名前を見る |
 | `terraform workspace new try-labels` | 新しく作り、そこに切り替える |
 | `terraform workspace select default` | 切り替える |
-| `terraform workspace delete try-labels` | 消す（今使っているものは消せない） |
+| `terraform workspace delete try-labels` | 消す（今使っているものと `default` は消せない）。先に、その中のリソースを `destroy` しておく |
 
-gcsバックエンドでは、状態ファイルが `prefix/workspaceの名前.tfstate` に分かれます。たとえば、開発環境のコピーを一時的に作り、変更を試して、終わったら `destroy` して消す、という使い方に向いています。同じ名前のリソースがぶつからないように、コードでは `"${var.project_id}-${terraform.workspace}-app"` のように、名前にworkspaceを入れます。
+gcsバックエンドでは、状態ファイルが `prefix/workspaceの名前.tfstate` に分かれます。たとえば、開発環境のコピーを一時的に作り、変更を試して、終わったら `destroy` して消す、という使い方に向いています。同じ名前のリソースがぶつからないように、一時的なworkspaceのときだけ、名前の末尾にworkspaceの名前（コードでは `terraform.workspace`）を足します。`default` での名前まで変えると、作成済みのバケットが作り直しになるので注意してください。
 
 開発と本番を分けるのには向きません。切り替えを忘れたまま `apply` しやすく、状態ファイルの置き場所や権限も分けられないからです。
 
@@ -298,7 +317,7 @@ CI/CD（変更を自動で確かめて反映するしくみ）は、別のチュ
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | `var.project_id` や `var.versioning` の入力を求められる | `terraform.tfvars` がない。見本の `.example` は読み込まれない | 環境のフォルダに `terraform.tfvars` という名前でコピーする |
-| バケット名が正しくないというエラーが出る | `terraform.tfvars` の `PROJECT_ID` を書き換えていない | 自分のプロジェクトIDに書き換える |
+| バケット名が正しくないというエラーが出る | `terraform.tfvars` の `PROJECT_ID` を書き換えていない | 自分のプロジェクトIDに書き換える。`plan` では気づけないことがあるので、表示されたバケット名を見る |
 | `TF_VAR_project_id` を変えても、プロジェクトが変わらない | 環境変数より `terraform.tfvars` が優先される | `terraform.tfvars` のほうを直す |
 | 作ったはずのものが、`plan` でまた `+` になる | 別の環境のフォルダやworkspaceを見ている。または状態ファイルのバケットが違う | `apply` せずに止まり、`-chdir` の値、`terraform workspace show`、`init` で渡したバケット名を確かめる |
 | 本番用の `terraform.tfvars` がGitに入らない | `.gitignore` の `*.tfvars` で無視されている | 秘密の値がないことを確かめて、[例外を足す](#tfvars) |
