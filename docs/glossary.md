@@ -53,7 +53,7 @@
 | 状態 | ロックファイル | Dependency lock file | 選ばれたプロバイダのバージョンの記録（`.terraform.lock.hcl`）。状態のロックとは別のもので、Gitに入れる |
 | 状態 | prefix | prefix | `gcs` バックエンドで、バケットの中の状態ファイルの置き場所を分ける指定 |
 | 状態 | workspace | CLI workspace | 1つのフォルダで、複数の状態ファイルを切り替える機能。HCP Terraformのworkspaceとは別のもの |
-| 状態 | インポート（取り込み） | Import | すでにある実物を、Terraformの管理に入れること。`import` ブロックで書く。[課金なしで試せる](import-local.md) |
+| 状態 | インポート（取り込み） | Import | すでにある実物を、Terraformの管理に入れること。`import` ブロックで書く |
 | 状態 | インポートID | Import ID | `import` ブロックの `id` に書く、実物を指す文字列。書き方はリソースの種類ごとに違う |
 | 状態 | 設定の生成 | Config generation | `terraform plan -generate-config-out=ファイル名` で、取り込む実物から `resource` ブロックの下書きを作る機能 |
 | 状態 | movedブロック | moved block | リソースの名前が変わったことを伝える書き方。作り直しを防ぐ |

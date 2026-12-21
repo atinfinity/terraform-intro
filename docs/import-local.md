@@ -161,7 +161,13 @@ random_string.suffix
 
 `generated.tf` は、そのままでも動きます。ただし、`= null` の行や、初期値と同じ値まで書かれていて、読みにくくなっています。必要な行だけを `main.tf` に移します。
 
-`main.tf` の最後に、次の2つのブロックを足します。
+先に、下書きと `import.tf` を消します。下書きを残したまま同じブロックを `main.tf` に書くと、名前が重なってエラーになるためです。
+
+```bash
+rm generated.tf import.tf
+```
+
+続けて、`main.tf` の最後に、次の2つのブロックを足します。
 
 ```hcl
 # 前から使っている名前の末尾（取り込んだもの）
@@ -176,10 +182,9 @@ resource "random_integer" "port" {
 }
 ```
 
-`lower = true` などは、書かなくても同じ値になるので省きました。続けて、下書きと `import.tf` を消します。
+`lower = true` などは、書かなくても同じ値になるので省きました。保存したら、`plan` を実行します。
 
 ```bash
-rm generated.tf import.tf
 terraform plan
 ```
 
@@ -303,7 +308,9 @@ terraform destroy
 | `Target generated file already exists` | `-generate-config-out` に、すでにあるファイル名を指定した | 中身を確かめてから消すか、別の名前を指定する |
 | `Configuration for import target does not exist` | `to` に書いたリソースがコードになく、`-generate-config-out` も付けていない | `-generate-config-out` を付けるか、`resource` ブロックを書く |
 | `Import Random Integer Error`（`expecting {result},{min},{max}` と出る） | `id` の書き方が、リソースの種類に合っていない | Registryの「Import」の節で、書き方を確かめる |
-| `Invalid import 'to' expression`（`does not use for_each` と出る） | `for_each` の取り込みで、`resource` ブロックを書いていない | `for_each` 付きの `resource` ブロックを自分で書く |
+| `Invalid import 'to' expression`（`does not use for_each` と出る） | `for_each` の取り込みで、`resource` ブロックがない、または `resource` ブロックに `for_each` が付いていない | `for_each` 付きの `resource` ブロックを自分で書く |
+| `Duplicate resource "random_string" configuration` | `generated.tf` を残したまま、同じブロックを `main.tf` に書いた | `generated.tf` の中身を確かめてから消す |
+| `Unsupported Terraform Core version` | Terraformが古い。ステップ7には1.7以降が必要 | [インストールと準備](setup.md#install)の手順で、新しいものを入れる |
 | 取り込んだあとの `plan` で `must be replaced` と出る | コードの値が、実物と違う | `# forces replacement` の行を、実物の値に合わせる |
 | `Warning: Config generation is experimental` | 下書きの生成が、試験的な機能だという知らせ | そのまま進めてよい。下書きは必ず読んでから使う |
 
