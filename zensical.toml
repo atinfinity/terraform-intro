@@ -23,6 +23,7 @@ nav = [
   ] },
   { "実践する" = [
     { "チュートリアル：VPCとVMを作る" = "tutorial-vpc-vm.md" },
+    { "モジュール" = "modules.md" },
   ] },
   { "資料" = [
     { "用語集" = "glossary.md" },

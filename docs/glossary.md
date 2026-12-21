@@ -8,7 +8,7 @@
 | 基本 | Terraform | Terraform | HashiCorpが開発するIaCのツール |
 | 基本 | OpenTofu | OpenTofu | ライセンス変更前のTerraformから分かれた、オープンソースのツール |
 | 基本 | プロバイダ | Provider | Google Cloudなどの各サービスを操作するプラグイン。Google Cloud用は `hashicorp/google` |
-| 基本 | Terraform Registry | Terraform Registry | プロバイダなどを配布する公式サイト。ドキュメントもここで読める |
+| 基本 | Terraform Registry | Terraform Registry | プロバイダやモジュールなどを配布する公式サイト。ドキュメントもここで読める |
 | 基本 | リソース | Resource | Terraformで管理する対象。バケットやVMなど |
 | 流れ | init | terraform init | フォルダを準備し、プロバイダをダウンロードするコマンド |
 | 流れ | plan | terraform plan | 何を作る・変える・消すかを表示するコマンド。リソースは変わらない |
@@ -31,6 +31,10 @@
 | 書き方 | templatefile | templatefile | ひな形のファイルに値を埋め込み、文字列にする関数 |
 | 書き方 | for_each | for_each | 集まりの要素ごとに、リソースを1つずつ作る指定 |
 | 書き方 | tfvarsファイル | Variable definitions file | 変数の値を書くファイル。`terraform.tfvars` は自動で読み込まれる |
+| 書き方 | モジュール | Module | リソースのまとまりに入力変数と出力を付けて、部品として使い回すしくみ。`module` ブロックで呼び出す |
+| 書き方 | ルートモジュール | Root module | `terraform` コマンドを実行するフォルダのコード |
+| 書き方 | 子モジュール | Child module | ほかのモジュールから呼び出されるモジュール |
+| 書き方 | source | source | `module` ブロックで、モジュールの場所を指定する引数。変えたら `init` が必要 |
 | 状態 | 状態ファイル | State (tfstate) | Terraformが作ったものの記録。秘密の値が入ることがあるので、Gitに入れない |
 | 状態 | バックエンド | Backend | 状態ファイルの置き場所の設定。Cloud Storageなら `backend "gcs"` |
 | 状態 | ロック | State locking | 同時に変更されないよう、実行中は状態ファイルを1人だけが使えるようにする仕組み |

@@ -10,6 +10,9 @@
 - [変数](https://developer.hashicorp.com/terraform/language/values/variables)：値の渡し方と優先順位
 - [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init)：バックエンドの移行など
 - [gcsバックエンド](https://developer.hashicorp.com/terraform/language/backend/gcs)：状態ファイルをCloud Storageに置く設定
+- [モジュール](https://developer.hashicorp.com/terraform/language/modules)：考え方と使い方
+- [モジュールの作り方](https://developer.hashicorp.com/terraform/language/modules/develop)
+- [バージョンの指定](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)：`~>` などの書き方
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
 
 ## Google Cloudプロバイダ { #provider }
@@ -24,6 +27,7 @@
 
 - [Google CloudのTerraformドキュメント](https://docs.cloud.google.com/docs/terraform)
 - [Cloud Storageに状態を保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)
+- [再利用できるモジュールのベストプラクティス](https://docs.cloud.google.com/docs/terraform/best-practices/reusable-modules)
 - [Cloud Storageの料金](https://cloud.google.com/storage/pricing)
 
 ## 姉妹サイト { #sister }
