@@ -25,7 +25,7 @@ zensical serve
 - `.github/workflows/docs-check.yml` … PRでサイトのビルドを確認
 - `.github/workflows/examples-check.yml` … PRで `examples/` の書式と文法を確認（Google Cloudには接続しない）
 
-`examples/` には `.terraform.lock.hcl` を入れていません。指定した範囲で最新のプロバイダでも動くことを、CIで確かめるためです。自分の構成では、Gitに入れてください。
+`examples/` には `.terraform.lock.hcl` を入れていません。指定した範囲で最新のプロバイダでも文法に問題がないことを、CIで確かめるためです。自分の構成では、Gitに入れてください。
 
 ## 図の作り方
 
