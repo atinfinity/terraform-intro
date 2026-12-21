@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="500" viewBox="0 0 1300 500" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/></marker>
+  </defs>
+  <rect width="1300" height="500" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">コードの名前を file から guide に変えたとき</text>
+  <rect x="30" y="80" width="605" height="390" rx="12" fill="#ffffff" stroke="#d98b2b" stroke-width="2.5"/>
+  <rect x="665" y="80" width="605" height="390" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="54" y="122" font-size="20" font-weight="700">movedなし：別のものとして扱う</text>
+  <text x="689" y="122" font-size="20" font-weight="700">movedあり：同じものとして扱う</text>
+  <g fill="#ececea">
+    <rect x="54" y="150" width="210" height="76" rx="12"/><rect x="54" y="262" width="210" height="76" rx="12"/><rect x="689" y="206" width="210" height="76" rx="12"/>
+  </g>
+  <g font-size="14" fill="#5a5a5a">
+    <text x="74" y="178">状態ファイルにある</text><text x="74" y="290">コードにある</text><text x="709" y="234">状態ファイルにある</text>
+  </g>
+  <g font-size="19" font-weight="700" font-family="Menlo">
+    <text x="74" y="208">file</text><text x="74" y="320">guide</text><text x="709" y="264">file</text>
+  </g>
+  <g stroke="#d98b2b" stroke-width="2.5">
+    <line x1="268" y1="188" x2="376" y2="188" marker-end="url(#o)"/><line x1="268" y1="300" x2="376" y2="300" marker-end="url(#o)"/>
+  </g>
+  <line x1="903" y1="244" x2="1021" y2="244" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <g fill="#fbefe0" stroke="#d98b2b" stroke-width="2">
+    <rect x="382" y="150" width="229" height="76" rx="12"/><rect x="382" y="262" width="229" height="76" rx="12"/>
+  </g>
+  <rect x="1027" y="206" width="219" height="76" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <g font-size="16">
+    <text x="402" y="180">コードにないので</text><text x="402" y="208" font-weight="700" fill="#b8661a">実物を消す</text>
+    <text x="402" y="292">記録にないので</text><text x="402" y="320" font-weight="700" fill="#b8661a">新しく作る</text>
+    <text x="1047" y="236">記録の名前だけ</text><text x="1047" y="264"><tspan font-family="Menlo" font-weight="700">guide</tspan> に変える</text>
+  </g>
+  <rect x="54" y="386" width="557" height="56" rx="12" fill="#ececea"/>
+  <rect x="689" y="386" width="557" height="56" rx="12" fill="#ececea"/>
+  <g font-size="16" font-family="Menlo" text-anchor="middle">
+    <text x="332" y="420">1 to add, 0 to change, 1 to destroy</text><text x="967" y="420">0 to add, 0 to change, 0 to destroy</text>
+  </g>
+</svg>

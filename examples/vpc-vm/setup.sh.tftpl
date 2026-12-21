@@ -1,0 +1,13 @@
+#!/bin/bash
+# nginxが入っていなければ入れる
+if ! command -v nginx > /dev/null 2>&1; then
+  apt-get -o DPkg::Lock::Timeout=120 update
+  apt-get -o DPkg::Lock::Timeout=120 install -y nginx
+fi
+
+# トップページを書く
+cat > /var/www/html/index.html <<'HTML'
+<!DOCTYPE html>
+<meta charset="utf-8">
+<h1>${message}</h1>
+HTML

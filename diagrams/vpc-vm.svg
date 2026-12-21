@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="430" viewBox="0 0 1300 430" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+  </defs>
+  <rect width="1300" height="430" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">今回作る構成</text>
+  <rect x="30" y="190" width="230" height="110" rx="12" fill="#ececea"/>
+  <text x="145" y="238" font-size="20" font-weight="700" text-anchor="middle">ブラウザ</text>
+  <text x="145" y="270" font-size="16" fill="#5a5a5a" text-anchor="middle">インターネット</text>
+  <rect x="420" y="80" width="850" height="320" rx="14" fill="#ffffff" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="444" y="116" font-size="18" font-weight="700">VPCネットワーク <tspan font-family="Menlo" font-size="16" font-weight="400" fill="#5a5a5a">tf-net</tspan></text>
+  <rect x="450" y="175" width="270" height="140" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="585" y="215" font-size="18" font-weight="700" text-anchor="middle">ファイアウォールルール</text>
+  <text x="585" y="247" font-size="15" font-family="Menlo" fill="#5a5a5a" text-anchor="middle">tf-allow-http</text>
+  <text x="585" y="285" font-size="16" text-anchor="middle">80番ポートだけ通す</text>
+  <rect x="820" y="140" width="425" height="235" rx="12" fill="#d5e0ea"/>
+  <text x="842" y="174" font-size="18" font-weight="700">サブネット <tspan font-family="Menlo" font-size="16" font-weight="400" fill="#5a5a5a">tf-subnet</tspan></text>
+  <text x="842" y="200" font-size="15" fill="#5a5a5a">10.0.1.0/24</text>
+  <rect x="860" y="220" width="345" height="130" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="1032" y="260" font-size="20" font-weight="700" text-anchor="middle">VM <tspan font-family="Menlo" font-size="16" font-weight="400" fill="#5a5a5a">tf-web</tspan></text>
+  <text x="1032" y="292" font-size="16" text-anchor="middle">nginxでページを表示</text>
+  <text x="1032" y="324" font-size="15" fill="#5a5a5a" text-anchor="middle">外部IPあり・タグ tf-web</text>
+  <g stroke="#2f72d4" stroke-width="2.5"><line x1="264" y1="245" x2="444" y2="245" marker-end="url(#b)"/><line x1="724" y1="285" x2="854" y2="285" marker-end="url(#b)"/></g>
+  <text x="342" y="230" font-size="16" fill="#2f72d4" text-anchor="middle">HTTP</text>
+</svg>
