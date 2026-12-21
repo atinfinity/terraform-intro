@@ -98,6 +98,8 @@ terraform plan -generate-config-out=generated.tf
 
     `Config generation is experimental` という警告が出ます。下書きの形は変わることがあり、そのままでは `plan` がエラーになる場合もあります。エラーのときも下書きは残るので、直して使います。
 
+    `generated.tf` が残ったまま同じコマンドをもう一度実行すると、`Target generated file already exists` で止まります。下書きから作り直したいときは、先に `generated.tf` を消します。
+
 ## 3. 下書きを整える { #tidy }
 
 `generated.tf` には、おおよそ次のような内容が入ります。初期値のままの設定も、すべて書き出されます。
@@ -172,6 +174,17 @@ terraform state list   # google_storage_bucket.docs と出ればよい
     Google Cloudプロバイダの `labels` は、コードに書いたラベルだけを管理します。実物にラベルが付いていても、下書きでは空になります。取り込んだあとで、管理したいラベルをコードに書きましょう。
 
 ## 4. movedで名前を変える { #moved }
+
+Cloud Shellを開き直した場合は、[プロジェクトの設定](setup.md#gcloud)をやり直し、次を実行してから続けてください。ステップ5と6でも同じです。
+
+```bash
+cd ~/tf-refactoring
+export TF_VAR_project_id=$(gcloud config get project)
+BUCKET="${TF_VAR_project_id:?プロジェクトIDが空です}-tf-import"
+echo "$BUCKET"
+```
+
+このあとの `plan` で、バケットに `-/+`（作り直し）が出たら、プロジェクトIDが違っています。`apply` せずに、変数を確かめてください。
 
 コードの中での名前を変えると、どうなるでしょうか。バケットに置くファイルを2つ、`main.tf` の最後に足して試します。
 
@@ -252,7 +265,7 @@ removed {
 
 `destroy = false` を忘れないでください。省略すると `true` として扱われ、実物も消えます。
 
-`terraform plan` で、`will no longer be managed by Terraform, but will not be destroyed` と出て、`0 to destroy` であることを確かめます。そのあと `terraform apply` で反映します。
+`terraform plan` で、`will no longer be managed by Terraform, but will not be destroyed` と出て、`0 to destroy` であることを確かめます。`Some objects will no longer be managed by Terraform` という警告も出ますが、今回はそのとおりなので問題ありません。そのあと `terraform apply` で反映します。
 
 ```bash
 terraform state list                                # notes は出ない
@@ -260,8 +273,6 @@ gcloud storage ls "gs://${BUCKET:?BUCKETが空です}/"  # notes.txt は残っ�
 ```
 
 これ以降、`terraform destroy` でも `notes.txt` は消えません。**片付けも自分で行う**ことになります。
-
-`terraform state rm` コマンドでも外せますが、すぐに書き換わります。ブロックなら、`plan` で確かめてから反映できます。
 
 ## 6. lifecycleで変更の扱いを変える { #lifecycle }
 
@@ -344,6 +355,8 @@ echo "gs://${BUCKET}/notes.txt"
 gcloud storage rm "gs://${BUCKET:?BUCKETが空です}/notes.txt"
 ```
 
+ステップ5より前でやめた場合は、`notes.txt` がなくてエラーになるか、次の `destroy` で消える数が変わります。そのまま進めてかまいません。
+
 次に、`main.tf` から `prevent_destroy = true` の行を消して、保存します。この行を消すだけなら、先に `apply` する必要はありません。
 
 ```bash
@@ -355,6 +368,8 @@ terraform destroy
 ```bash
 gcloud storage ls   # PROJECT_ID-tf-import がなければよい
 ```
+
+消したバケットやファイルは、初期設定では7日間、復元できる形で残ります。その間も保存の対象ですが、今回の大きさなら料金はほぼかかりません。
 
 最後まで片付いたら、`~/tf-refactoring` フォルダは消してかまいません。
 
@@ -370,6 +385,6 @@ gcloud storage ls   # PROJECT_ID-tf-import がなければよい
 | `Configuration for import target does not exist` | `to` に書いたリソースがコードにない | `resource` ブロックを書くか、`-generate-config-out` を付ける。取り込んだあとに名前を変えたなら、`import` ブロックを消すか、`to` も直す |
 | `Removed resource still exists` | `removed` に書いたリソースのブロックが、コードに残っている | `resource` ブロックを消す |
 | `Instance cannot be destroyed` | `prevent_destroy = true` が付いている | 本当に消してよいか確かめてから、その行を消す |
-| `destroy` で `without force_destroy set to true` と出る | バケットに、管理から外したファイルなどが残っている | 必要なファイルがないか確かめ、`gcloud storage rm` で消してからやり直す |
+| `destroy` で、`force_destroy` を `true` にしていないので消せない、というエラーが出る | バケットに、管理から外したファイルなどが残っている | 必要なファイルがないか確かめ、`gcloud storage rm` で消してからやり直す |
 
 次は、コードをまとめて使い回すモジュールや、開発用と本番用の環境の分け方に進みましょう。名前や置き場所を変えるときに、`moved` が役立ちます。
