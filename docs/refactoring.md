@@ -387,4 +387,4 @@ gcloud storage ls   # PROJECT_ID-tf-import がなければよい
 | `Instance cannot be destroyed` | `prevent_destroy = true` が付いている | 本当に消してよいか確かめてから、その行を消す |
 | `destroy` で、`force_destroy` を `true` にしていないので消せない、というエラーが出る | バケットに、管理から外したファイルなどが残っている | 必要なファイルがないか確かめ、`gcloud storage rm` で消してからやり直す |
 
-次は、コードをまとめて使い回すモジュールや、開発用と本番用の環境の分け方に進みましょう。名前や置き場所を変えるときに、`moved` が役立ちます。
+コードをまとめて使い回す[モジュール](modules.md)や、開発用と本番用の[環境の分け方](environments.md)も読んでみてください。名前や置き場所を変えるときに、`moved` が役立ちます。

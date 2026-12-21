@@ -15,6 +15,10 @@
 - [バージョンの指定](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)：`~>` などの書き方
 - [workspace](https://developer.hashicorp.com/terraform/cli/workspaces)：使う場面と、向いていない場面
 - [スタイルガイド](https://developer.hashicorp.com/terraform/language/style)：ファイルや環境の分け方
+- [importブロック](https://developer.hashicorp.com/terraform/language/block/import)と[設定の自動生成](https://developer.hashicorp.com/terraform/language/import/generating-configuration)
+- [movedブロック](https://developer.hashicorp.com/terraform/language/block/moved)
+- [removedブロック](https://developer.hashicorp.com/terraform/language/block/removed)
+- [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
 
 ## Google Cloudプロバイダ { #provider }
