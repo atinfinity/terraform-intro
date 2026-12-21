@@ -16,6 +16,7 @@
 - [workspace](https://developer.hashicorp.com/terraform/cli/workspaces)：使う場面と、向いていない場面
 - [スタイルガイド](https://developer.hashicorp.com/terraform/language/style)：ファイルや環境の分け方
 - [importブロック](https://developer.hashicorp.com/terraform/language/block/import)と[設定の自動生成](https://developer.hashicorp.com/terraform/language/import/generating-configuration)
+- [terraform importコマンド](https://developer.hashicorp.com/terraform/cli/commands/import)：ブロックができる前からある取り込み方
 - [movedブロック](https://developer.hashicorp.com/terraform/language/block/moved)
 - [removedブロック](https://developer.hashicorp.com/terraform/language/block/removed)
 - [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)
@@ -39,6 +40,7 @@
 
 - [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file)：手元にファイルを作る
 - [random_pet](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet)：ランダムな名前を作る
+- [random_string](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string)と[random_integer](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/integer)：ページの下に、取り込みの `id` の書き方がある
 
 ## 静的チェック { #static-check }
 

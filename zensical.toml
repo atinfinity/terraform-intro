@@ -29,6 +29,7 @@ nav = [
     { "チュートリアル：VPCとVMを作る" = "tutorial-vpc-vm.md" },
     { "モジュール" = "modules.md" },
     { "環境の分け方" = "environments.md" },
+    { "importブロックを課金なしで試す" = "import-local.md" },
     { "既存リソースの取り込みと名前変更" = "refactoring.md" },
     { "terraform testでコードを確かめる" = "testing.md" },
     { "静的チェック：TFLintとTrivy" = "static-check.md" },

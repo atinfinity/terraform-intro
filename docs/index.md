@@ -18,16 +18,17 @@
 10. **[VPCとVMを作る](tutorial-vpc-vm.md)**：複数のリソースをつなげて作り、依存関係を知る
 11. **[モジュール](modules.md)**：コードを部品にまとめて、使い回す
 12. **[環境の分け方](environments.md)**：開発用と本番用を、混ざらないように分ける
-13. **[既存リソースの取り込みと名前変更](refactoring.md)**：手で作ったものを管理に入れ、作り直さずに名前を変える
-14. **[terraform testでコードを確かめる](testing.md)**：クラウドに接続せず、自分で決めたルールが守られているかを確かめる
-15. **[静的チェック：TFLintとTrivy](static-check.md)**：間違いや危ない設定を、反映する前に見つける
-16. **[CI/CDでplanとapply](tutorial-cicd.md)**：プルリクエストで差分を確かめ、マージしたら自動で反映する
+13. **[importブロックを課金なしで試す](import-local.md)**：すでにある値を管理に入れる流れを、クラウドを使わずに練習する
+14. **[既存リソースの取り込みと名前変更](refactoring.md)**：手で作ったものを管理に入れ、作り直さずに名前を変える
+15. **[terraform testでコードを確かめる](testing.md)**：クラウドに接続せず、自分で決めたルールが守られているかを確かめる
+16. **[静的チェック：TFLintとTrivy](static-check.md)**：間違いや危ない設定を、反映する前に見つける
+17. **[CI/CDでplanとapply](tutorial-cicd.md)**：プルリクエストで差分を確かめ、マージしたら自動で反映する
 
 知らない言葉が出てきたら[用語集](glossary.md)を、公式ドキュメントを読みたいときは[参考リンク](references.md)を見てください。
 
 ## 料金について
 
-Terraform本体は無料で使えます。料金がかかるのは、Terraformで作ったGoogle Cloudのリソースです。このサイトのチュートリアルは、できるだけ無料枠に収まる小さな構成にしています。[VPCとVMを作る](tutorial-vpc-vm.md)では、外部IPアドレスに少額の料金がかかります。次の6ページは、クラウドに何も作らないので料金がかかりません。課金の設定をしなくても試せます：[課金なしで試す](tutorial-local.md)、[式と関数](expressions.md)、[同じものを複数作る](for-each.md)、[エラーメッセージの読み方](errors.md)、[terraform test](testing.md)、[静的チェック](static-check.md)。どのチュートリアルも、終わったら必ず片付けてください。
+Terraform本体は無料で使えます。料金がかかるのは、Terraformで作ったGoogle Cloudのリソースです。このサイトのチュートリアルは、できるだけ無料枠に収まる小さな構成にしています。[VPCとVMを作る](tutorial-vpc-vm.md)では、外部IPアドレスに少額の料金がかかります。次の7ページは、クラウドに何も作らないので料金がかかりません。課金の設定をしなくても試せます：[課金なしで試す](tutorial-local.md)、[式と関数](expressions.md)、[同じものを複数作る](for-each.md)、[エラーメッセージの読み方](errors.md)、[importブロックを課金なしで試す](import-local.md)、[terraform test](testing.md)、[静的チェック](static-check.md)。どのチュートリアルも、終わったら必ず片付けてください。
 
 !!! note "情報の時点"
 
