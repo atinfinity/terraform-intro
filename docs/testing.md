@@ -1,8 +1,8 @@
 # terraform test でコードを確かめる
 
-`terraform test` は、コードが思ったとおりに動くかを自動で確かめるコマンドです。このページでは、Google Cloudの**代役**（モック）を使います。**課金の設定も、認証も、プロジェクトもいりません。**所要時間は15〜20分程度です。
+`terraform test` は、コードが思ったとおりに動くかを自動で確かめるコマンドです。このページでは、Google Cloudの**代役**（モック）を使います。**課金の設定も、認証も、プロジェクトもいりません。** 所要時間は15〜20分程度です。
 
-[HCLの基本](hcl.md)を読み、Terraformを[インストール](setup.md#install)してから始めてください。コマンドはbashやzsh用です。
+[HCLの基本](hcl.md)を読み、Terraformを[インストール](setup.md#install)してから始めてください。コマンドはbashやzsh用です。Windowsでは、Cloud Shell、WSL、Git Bashのどれかを使ってください。
 
 ## 何のために使うのか { #why }
 
@@ -264,6 +264,8 @@ jobs:
 
 `-backend=false` は、状態ファイルの置き場所に接続しない指定です。このサイトのリポジトリでも、同じ方法で `examples/testing` のテストを動かしています。`plan` や `apply` まで自動にする方法は、[CI/CDでplanとapply](tutorial-cicd.md)で説明します。
 
+Gitに入れる前に、[状態ファイル](state.md#rules)のページにある `.gitignore` を置いてください。`init` でできる `.terraform/` には大きなプロバイダ本体が入っているので、Gitに入れません。
+
 ## 片付ける { #cleanup }
 
 クラウドには何も作っていないので、`terraform destroy` はいりません。フォルダがいらなければ、中身を確かめてから消してください。
@@ -278,4 +280,4 @@ jobs:
 | `could not find default credentials` | `mock_provider` がなく、本物のプロバイダを使おうとした | テストのファイルに `mock_provider "google" {}` を書く |
 | `Success! 0 passed, 0 failed.` と出る | テストのファイルが見つからない | `tests` フォルダの中にあり、名前が `.tftest.hcl` で終わっているか確かめる |
 
-次は、[CI/CDでplanとapply](tutorial-cicd.md)に進みましょう。こちらは課金の設定が必要です。
+次は、[CI/CDでplanとapply](tutorial-cicd.md)に進みましょう。こちらは課金の設定が必要で、[インストールと準備](setup.md)と[状態ファイル](state.md)を済ませていることが前提です。

@@ -1,6 +1,6 @@
 # Terraformとは
 
-**Terraform**は、クラウドの構成をコードで書き、そのコードのとおりに作るためのツールです。HashiCorpが開発しています。このように、インフラをコードで管理する方法を**Infrastructure as Code（IaC）**と呼びます。
+**Terraform**は、クラウドの構成をコードで書き、そのコードのとおりに作るためのツールです。HashiCorpが開発しています。このように、インフラをコードで管理する方法を**Infrastructure as Code（IaC）** と呼びます。
 
 ## なぜコードで書くのか { #why }
 
