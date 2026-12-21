@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="470" viewBox="0 0 1300 470" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="470" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">resourceブロックの読み方</text>
+  <rect x="30" y="150" width="860" height="220" rx="12" fill="#f6f6f3" stroke="#c9c9bf" stroke-width="2"/>
+  <rect x="54" y="172" width="110" height="38" rx="6" fill="#ececea"/>
+  <rect x="176" y="172" width="300" height="38" rx="6" fill="#d5e0ea"/>
+  <rect x="488" y="172" width="110" height="38" rx="6" fill="#fbefe0"/>
+  <g font-family="Menlo" font-size="20" xml:space="preserve">
+    <text x="61" y="198">resource</text>
+    <text x="184" y="198" textLength="284">"google_storage_bucket"</text>
+    <text x="500" y="198">"first"</text>
+    <text x="612" y="198">{</text>
+    <text x="90" y="246">name     = "my-project-tf-first"</text>
+    <text x="90" y="286">location = "US-CENTRAL1"</text>
+    <text x="54" y="334">}</text>
+  </g>
+  <g stroke-width="2" fill="none">
+    <path d="M109,170 L109,136" stroke="#9a9a90"/><path d="M326,170 L326,136" stroke="#2f72d4"/><path d="M543,170 L543,136" stroke="#d98b2b"/>
+  </g>
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <text x="109" y="126">ブロックの種類</text>
+    <text x="326" y="126" fill="#2f72d4">リソースの種類</text>
+    <text x="560" y="126" fill="#b8661a">コードの中での名前</text>
+  </g>
+  <path d="M900,226 L916,226 L916,292 L900,292" fill="none" stroke="#9a9a90" stroke-width="2"/>
+  <text x="934" y="240" font-size="17" font-weight="700">引数（名前 = 値）</text>
+  <text x="934" y="268" font-size="15" fill="#5a5a5a">name は、Google Cloud上での</text>
+  <text x="934" y="290" font-size="15" fill="#5a5a5a">実際の名前</text>
+  <rect x="30" y="392" width="1240" height="54" rx="12" fill="#ececea"/>
+  <text x="54" y="426" font-size="17">ほかの場所からは、種類と名前をつないで参照する：<tspan font-family="Menlo" font-weight="700">google_storage_bucket.first.name</tspan></text>
+</svg>

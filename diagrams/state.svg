@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="500" viewBox="0 0 1300 500" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/></marker>
+  </defs>
+  <rect width="1300" height="500" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">planは3つを見比べる</text>
+  <rect x="30" y="90" width="380" height="140" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="54" y="130" font-size="20" font-weight="700">コード（.tf）</text>
+  <text x="54" y="166" font-size="16">こうしたい、という目標</text>
+  <text x="54" y="200" font-size="15" font-family="Menlo" fill="#5a5a5a">env = "tutorial"</text>
+  <rect x="460" y="90" width="380" height="140" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="484" y="130" font-size="20" font-weight="700">状態ファイル（tfstate）</text>
+  <text x="484" y="166" font-size="16">Terraformが作ったものの記録</text>
+  <text x="484" y="200" font-size="15" font-family="Menlo" fill="#5a5a5a">env = "tutorial"</text>
+  <rect x="890" y="90" width="380" height="140" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="914" y="130" font-size="20" font-weight="700">実物（Google Cloud）</text>
+  <text x="914" y="166" font-size="16">今、本当にある状態</text>
+  <text x="914" y="200" font-size="15" font-family="Menlo" fill="#b8661a">env = "manual"（手で変えた）</text>
+  <g stroke="#9a9a90" stroke-width="2" fill="none">
+    <path d="M220,234 L220,268 L560,268 L560,298" marker-end="url(#a)"/>
+    <path d="M650,234 L650,298" marker-end="url(#a)"/>
+    <path d="M1080,234 L1080,268 L740,268 L740,298" marker-end="url(#a)"/>
+  </g>
+  <rect x="460" y="304" width="380" height="70" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="650" y="348" font-size="22" font-weight="700" font-family="Menlo" text-anchor="middle">terraform plan</text>
+  <line x1="650" y1="378" x2="650" y2="410" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <rect x="280" y="416" width="740" height="56" rx="12" fill="#ececea"/>
+  <text x="650" y="451" font-size="17" text-anchor="middle">差分：<tspan font-family="Menlo">"manual" -&gt; "tutorial"</tspan>　実物をコードに合わせて戻す</text>
+</svg>

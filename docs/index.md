@@ -1,3 +1,23 @@
 # Terraform入門
 
-Terraformを初めて使う開発者向けに、Google Cloudを題材にした入門コンテンツを準備しています。
+このサイトを読み終えると、Terraformの基本の流れがわかり、Google Cloudのリソースをコードから作って、変えて、片付けられるようになります。想定読者は「コードは書けるけれど、Terraformは初めて」の開発者です。
+
+題材には**Google Cloud**を使います。プロジェクトや料金の仕組みなど、Google Cloudそのものの説明は、姉妹サイトの[Google Cloud入門](https://atinfinity.github.io/google-cloud-intro/)にまとめています。
+
+## 読む順番
+
+1. **[Terraformとは](overview.md)**：何のためのツールか、どんな流れで使うかを図でつかむ
+2. **[インストールと準備](setup.md)**：Terraformを使えるようにし、練習用のプロジェクトを用意する
+3. **[最初のバケットを作る](tutorial-first-bucket.md)**：作成・変更・片付けまでを、手を動かして一周する
+4. **[HCLの基本](hcl.md)**：変数やくり返しなど、コードの書き方を知る
+5. **[状態ファイル](state.md)**：Terraformが覚えている記録の役割と、安全な置き場所を知る
+
+知らない言葉が出てきたら[用語集](glossary.md)を、公式ドキュメントを読みたいときは[参考リンク](references.md)を見てください。
+
+## 料金について
+
+Terraform本体は無料で使えます。料金がかかるのは、Terraformで作ったGoogle Cloudのリソースです。このサイトのチュートリアルは、Cloud Storageの無料枠に収まる小さな構成にしています。それでも、終わったら必ず片付けてください。
+
+!!! note "情報の時点"
+
+    このサイトは、2026年12月時点の情報（Terraform 1.17、Google Cloudプロバイダ 8.x）をもとにしています。料金や無料枠の条件は変わることがあるので、操作の前に[公式の料金ページ](https://cloud.google.com/storage/pricing)も確認してください。

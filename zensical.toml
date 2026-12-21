@@ -12,6 +12,19 @@ edit_uri = "edit/main/docs/"
 
 nav = [
   { "はじめに" = "index.md" },
+  { "まず一周する" = [
+    { "Terraformとは" = "overview.md" },
+    { "インストールと準備" = "setup.md" },
+    { "チュートリアル：最初のバケットを作る" = "tutorial-first-bucket.md" },
+  ] },
+  { "しくみを知る" = [
+    { "HCLの基本" = "hcl.md" },
+    { "状態ファイル" = "state.md" },
+  ] },
+  { "資料" = [
+    { "用語集" = "glossary.md" },
+    { "参考リンク" = "references.md" },
+  ] },
 ]
 
 extra_css = ["stylesheets/extra.css"]

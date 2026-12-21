@@ -1,0 +1,28 @@
+# 参考リンク
+
+## Terraform（HashiCorp公式） { #terraform }
+
+- [Terraformのドキュメント](https://developer.hashicorp.com/terraform/docs)：全体の入口
+- [インストール](https://developer.hashicorp.com/terraform/install)：OSごとの手順
+- [Terraform言語](https://developer.hashicorp.com/terraform/language)：HCLの書き方
+- [変数](https://developer.hashicorp.com/terraform/language/values/variables)：値の渡し方と優先順位
+- [terraform init](https://developer.hashicorp.com/terraform/cli/commands/init)：バックエンドの移行など
+- [gcsバックエンド](https://developer.hashicorp.com/terraform/language/backend/gcs)：状態ファイルをCloud Storageに置く設定
+- [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
+
+## Google Cloudプロバイダ { #provider }
+
+- [プロバイダのドキュメント](https://registry.terraform.io/providers/hashicorp/google/latest/docs)：リソースごとの引数と例
+- [google_storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket)
+- [google_storage_bucket_object](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_object)
+
+## Google Cloud公式 { #google-cloud }
+
+- [Google CloudのTerraformドキュメント](https://docs.cloud.google.com/docs/terraform)
+- [Cloud Storageに状態を保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)
+- [Cloud Storageの料金](https://cloud.google.com/storage/pricing)
+
+## 姉妹サイト { #sister }
+
+- [Google Cloud入門](https://atinfinity.github.io/google-cloud-intro/)：Google Cloudの全体像、料金、各サービスの解説
+- [Google Cloud入門のTerraformチュートリアル](https://atinfinity.github.io/google-cloud-intro/tutorial-terraform/)：VMとファイアウォールルールをTerraformで作る
