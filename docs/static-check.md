@@ -40,11 +40,14 @@ Google Cloudには接続しないので、**課金の設定も認証もいりま
 
 === "macOS"
 
-    [Homebrew](https://brew.sh/)で入れます。
+    [Homebrew](https://brew.sh/)で入れます。TFLintは、開発元が用意した配布場所（tap）から入れます。
 
     ```bash
-    brew install tflint trivy
+    brew install --cask terraform-linters/tap/tflint
+    brew install trivy
     ```
+
+    Homebrewでは最新版が入るので、表示がこのページと少し違うことがあります。
 
 ```bash
 tflint --version
@@ -162,6 +165,8 @@ tflint --init
 tflint
 ```
 
+次のように2つ見つかります（説明ページのURLの行は省略しています）。
+
 ```text
 2 issue(s) found:
 
@@ -258,6 +263,10 @@ trivy config --severity HIGH,CRITICAL .
 
 TFLintは何も表示せず、Trivyは `Misconfigurations` の列が `0` になれば完了です。
 
+!!! warning "defaultネットワークには、別の入口が残っていることがある"
+
+    `default` ネットワークには、どこからでもSSHを許可する `default-allow-ssh` という規則が、最初から入っていることがよくあります。残っていると、このコードを直しても、IAP以外から接続を試せます。実際に使うときは、その規則も消すか、[自分で作ったVPC](tutorial-vpc-vm.md)を使ってください。Trivyは、コードに書かれていない規則には気づけません。
+
 ## わかったうえで残すとき { #ignore }
 
 一般公開するWebサイトのバケットのように、指摘されても正しい設定のことがあります。そのときは、**理由を書いて**、その場所だけ除外します。
@@ -279,7 +288,7 @@ TFLintでは、問題の行のすぐ上に `# tflint-ignore: ルールの名前`
 | 危ない設定や、値の書き間違い | 静的チェック |
 | 自分たちで決めたルール | [terraform test](testing.md) |
 | 今ある環境の何が変わるか | `terraform plan` |
-| 手で作ったものの設定、パスワードの使い回しなど、コードにないこと | このページの道具ではわからない |
+| 手で作ったものや最初からあるものの設定、パスワードの使い回しなど、コードにないこと | このページの道具ではわからない |
 
 ## GitHub Actionsで動かす { #ci }
 
@@ -323,12 +332,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Trivy
+        if: ${{ !cancelled() }}
         run: trivy config --severity HIGH,CRITICAL --exit-code 1 .
 ```
 
-指摘があると、ジョブが失敗します。Trivyは、そのままでは指摘があっても成功になるので、`--exit-code 1` を付けています。
+指摘があると、ジョブが失敗します。Trivyは、そのままでは指摘があっても成功になるので、`--exit-code 1` を付けています。`if: ${{ !cancelled() }}` は、TFLintが失敗してもTrivyを動かす指定です。両方の指摘を一度に見られます。
 
-道具は、バージョンとチェックサムを**両方とも**書いて固定しています。中身がすり替わると、チェックで止まります。新しい版に上げるときは、公式のリリースページで2つとも書き換えます。
+道具は、バージョンとチェックサムを**両方とも**書いて固定しています。中身がすり替わると、チェックで止まります。新しい版に上げるときは、公式のリリースページで2つとも書き換えます。なお、Trivyのルールは実行時にダウンロードされて更新されるので、同じ版でも指摘が増えることがあります。
 
 ## 片付ける { #cleanup }
 
@@ -341,6 +351,7 @@ jobs:
 | `Plugin "google" not found` | `tflint --init` をしていない | `.tflint.hcl` のあるフォルダで `tflint --init` を実行する |
 | マシンタイプの間違いが出ない | `.tflint.hcl` がない、名前が違う、または `google` のプラグインを書いていない | `ls -a` で名前を確かめる |
 | Trivyが `Variable values were not found` と警告する | `project_id` に値がない | このページではそのままでよい。値によって結果が変わるコードでは、`--tf-vars ファイル名` で渡す |
-| `command not found` | Cloud Shellを開き直して、`PATH` の設定が消えた | `export PATH="$HOME/bin:$PATH"` をもう一度実行する |
+| `unzip: command not found` | `unzip` が入っていない（WSLなど） | `sudo apt install unzip` で入れる |
+| `tflint` や `trivy` が `command not found` | Cloud Shellを開き直して、`PATH` の設定が消えた | `export PATH="$HOME/bin:$PATH"` をもう一度実行する |
 
 次は、[CI/CDでplanとapply](tutorial-cicd.md)に進みましょう。こちらは課金の設定が必要で、[インストールと準備](setup.md)と[状態ファイル](state.md)を済ませていることが前提です。

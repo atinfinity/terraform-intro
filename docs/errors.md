@@ -6,7 +6,7 @@
 
 ## エラーの形を知る { #anatomy }
 
-Terraformのエラーは、いつも同じ形をしています。
+Terraformのエラーは、ほとんどが同じ形をしています。
 
 ```text
 Error: Unsupported argument
@@ -23,7 +23,7 @@ An argument named "lenght" is not expected here. Did you mean "length"?
 | 2 | `on ファイル名 line 番号` | **どこを見ればよいか** |
 | 3 | 最後の文 | なぜだめか、どう直すか。`Did you mean` は「もしかして」の候補 |
 
-実際の画面では、左側に枠線が付きます。エラーを検索するときは、`Error:` の行を、自分で付けた名前を除いて貼り付けると見つかりやすくなります。
+`Cycle` のように、2の行が出ないエラーもあります。実際の画面では、左側に枠線が付きます。エラーを検索するときは、`Error:` の行を、自分で付けた名前を除いて貼り付けると見つかりやすくなります。
 
 ## 準備する { #prepare }
 
