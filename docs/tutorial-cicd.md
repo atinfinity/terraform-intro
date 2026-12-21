@@ -70,12 +70,13 @@ echo "$TF_VAR_project_id / $PROJECT_NUMBER"   # プロジェクトIDと番号が
 
 !!! warning "Cloud Shellを開き直したら、このブロックを実行し直す"
 
-    変数もプロジェクトの設定も、新しいセッションでは消えます。続きを始める前に、上のブロックをもう一度そのまま実行してください。
+    変数もプロジェクトの設定も、新しいセッションでは消えます。続きを始める前に、`PROJECT_ID` を置き換えて、上のブロックをもう一度実行してください。ステップ4の途中なら、[`GITHUB_REPO` と `GITHUB_OWNER_ID`](#owner-id)も設定し直します。
 
 使うAPIを有効にします。
 
 ```bash
 gcloud services enable \
+  cloudresourcemanager.googleapis.com \
   storage.googleapis.com \
   iam.googleapis.com \
   iamcredentials.googleapis.com \
@@ -215,7 +216,7 @@ gcloud projects add-iam-policy-binding "$TF_VAR_project_id" \
 
     `gcs` バックエンドは、バケットに `.tflock` というファイルを作ってロックします。つまり、ロックには書き込みの権限が必要です。権限を読み取りだけにするため、プルリクエストの `plan` には `-lock=false` を付けます。この `plan` は反映に使わないので、`apply` と重なって差分が古くなっても、動かし直せば済みます。`apply` では必ずロックを取ります。
 
-カスタムロールは、プロジェクトのすべてのバケットの設定を変えられます。本番のバケットがあるプロジェクトでは試さないでください。
+カスタムロールは、プロジェクトの**すべてのバケット**の設定を変えられます。バケット自体は消せなくても、ライフサイクルの設定を変えれば、中のファイルを自動で消すこともできてしまいます。本番のバケットがあるプロジェクトでは試さないでください。
 
 ## ステップ4：キーを使わずに認証する { #wif }
 
@@ -250,7 +251,7 @@ gcloud iam workload-identity-pools providers create-oidc github \
   --location=global \
   --workload-identity-pool="$POOL_ID" \
   --issuer-uri="https://token.actions.githubusercontent.com" \
-  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.repository_owner_id=assertion.repository_owner_id,attribute.event_name=assertion.event_name,attribute.ref=assertion.ref" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.event_name=assertion.event_name" \
   --attribute-condition="assertion.repository == '${GITHUB_REPO}' && assertion.repository_owner_id == '${GITHUB_OWNER_ID}' && (assertion.event_name == 'pull_request' || (assertion.event_name == 'push' && assertion.ref == 'refs/heads/main'))"
 ```
 
@@ -261,6 +262,21 @@ gcloud iam workload-identity-pools providers create-oidc github \
 | `repository` が自分のリポジトリ | 世界中のほかのリポジトリから使われること。GitHubの身分証は、発行元のURLが全員同じなので、この条件が欠かせない |
 | `repository_owner_id` が自分の番号 | ユーザー名を変えたあとなどに、他人が同じ名前を取って入り込むこと。番号は使い回されない |
 | `pull_request` か、`main` への `push` | ほかのブランチへの `push` や、`pull_request_target` など、予定していないイベントから使われること |
+
+!!! note "条件を書き間違えたとき"
+
+    作り直さなくても、変数を正しく設定し直して、次のコマンドで条件だけを直せます。
+
+    ```bash
+    gcloud iam workload-identity-pools providers update-oidc github \
+      --location=global \
+      --workload-identity-pool="$POOL_ID" \
+      --attribute-condition="assertion.repository == '${GITHUB_REPO}' && assertion.repository_owner_id == '${GITHUB_OWNER_ID}' && (assertion.event_name == 'pull_request' || (assertion.event_name == 'push' && assertion.ref == 'refs/heads/main'))"
+    ```
+
+!!! warning "このプールに、別のリポジトリを足さない"
+
+    次に付ける許可は、イベントの種類だけで決めています。同じプールに別のリポジトリ用のプロバイダを足すと、そのリポジトリからも同じサービスアカウントを使えてしまいます。別のリポジトリには、別のプールを作ります。
 
 !!! note "subを条件に使う例を見たら"
 
@@ -318,7 +334,7 @@ echo "WIF_PROVIDER = ${POOL_NAME}/providers/github"
 | `.terraform.lock.hcl` | `cat ~/tf-cicd/.terraform.lock.hcl` で表示した内容 |
 | `.github/workflows/terraform.yml` | 下のワークフロー |
 
-GitHubの画面だけで進められます。Gitに慣れていれば、`git push` でもかまいません。
+GitHubの画面だけで進められます。
 
 1. 「Add file」→「Create new file」で `main.tf` を作り、「Commit changes」を押す
 2. **Create a new branch** を選び、ブランチ名を `add-bucket` にして進む。プルリクエストの作成画面が出るが、まだ作らない
@@ -490,7 +506,7 @@ gcloud storage buckets describe "gs://${TF_VAR_project_id}-tf-cicd" \
 
 | 設定・イベント | 注意 |
 | --- | --- |
-| フォークからの `pull_request` | 通常、GitHubは書き込み用のトークンや秘密の値を渡さない。`id-token: write` も使えず、認証は失敗する。今回は `if` でもジョブを止めている |
+| フォークからの `pull_request` | 通常、GitHubは書き込み用のトークンや秘密の値を渡さない。`id-token: write` も使えず、認証は失敗する。ワークフローの `if` でもジョブを止めているが、これは無駄な失敗を減らすためのもの。フォーク側で書き換えられるので、守りにはならない |
 | 非公開リポジトリの「Send write tokens to workflows from pull requests」 | フォークにも強い権限を渡す設定。**オンにしない** |
 | `pull_request_target` | フォークからでも、**元のリポジトリの権限**で動く。ここで提案されたコードを取り出して `plan` すると、他人のコードを自分の権限で実行することになる。**使わない** |
 
@@ -499,6 +515,8 @@ gcloud storage buckets describe "gs://${TF_VAR_project_id}-tf-cicd" \
 ### mainに直接入れない { #protect-main }
 
 `main` に書き込める人は、プルリクエストなしでも `apply` を動かせます。GitHubの**ルールセット**を使うと、「プルリクエストと `plan` の成功が必要」と決められます。GitHub Freeでは公開リポジトリだけの機能で、非公開リポジトリではPro以上のプランが必要です。使えない間は、書き込める人を自分だけにしておきます。
+
+`if` で飛ばされたジョブは、成功と同じ扱いになります。公開リポジトリでは、フォークからのプルリクエストが `plan` なしで条件を満たすことがあるので、マージする前に必ず中身を見てください。
 
 ## 片付ける { #cleanup }
 
@@ -555,7 +573,7 @@ echo "gs://${STATE_BUCKET}"
 gcloud storage rm --recursive "gs://${STATE_BUCKET:?STATE_BUCKETが空です}"
 ```
 
-バケットに付けたロールも、一緒に消えます。
+バケットに付けたロールも、一緒に消えます。なお、消したバケットと中身は、初期設定では7日間、復元できる形で残ります。今回の大きさなら、料金はほぼかかりません。
 
 ### 5. GitHubのリポジトリを消す { #delete-repo }
 
@@ -580,7 +598,7 @@ rm -rf ~/tf-cicd
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
-| `Failed to generate Google Cloud federated token` | 入口の条件に合っていない。または `WIF_PROVIDER` が違う | リポジトリ名の大文字・小文字と `GITHUB_OWNER_ID` を確かめる。`WIF_PROVIDER` は、プロジェクトIDではなく**番号**で始まり、`/providers/github` で終わる |
+| `Failed to generate Google Cloud federated token` | 入口の条件に合っていない。または `WIF_PROVIDER` が違う | リポジトリ名の大文字・小文字と `GITHUB_OWNER_ID` を確かめ、違っていたら[条件を直す](#provider)。`WIF_PROVIDER` は、プロジェクトIDではなく**番号**で始まり、`/providers/github` で終わる |
 | `init` で `iam.serviceAccounts.getAccessToken` の権限がないと出る | サービスアカウントを使う許可がない | ステップ4の `add-iam-policy-binding` を2つとも実行したか確かめる |
 | `plan` の `init` で `Error 403` | `STATE_BUCKET` へのロールがない。または空の状態ファイルがまだない | ステップ2の `init` と、ステップ3のロールを確かめる |
 | `init` でロックファイルのエラーが出る | `.terraform.lock.hcl` がない、または古い。Linux用の記録がない | ステップ2の[手元のPCの手順](#prepare)で作り直し、ブランチに入れる |
