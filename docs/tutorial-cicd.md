@@ -61,6 +61,7 @@ PLAN_SA="tf-cicd-plan@${TF_VAR_project_id}.iam.gserviceaccount.com"
 APPLY_SA="tf-cicd-apply@${TF_VAR_project_id}.iam.gserviceaccount.com"
 ROLE_ID=tfCicdBucketEditor
 POOL_ID=github-tf-cicd
+gcloud services enable cloudresourcemanager.googleapis.com   # プロジェクトの情報を調べるAPI
 PROJECT_NUMBER=$(gcloud projects describe "$TF_VAR_project_id" --format='value(projectNumber)')
 POOL_NAME="projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/${POOL_ID}"
 echo "$TF_VAR_project_id / $PROJECT_NUMBER"   # プロジェクトIDと番号が出ればよい
@@ -76,7 +77,6 @@ echo "$TF_VAR_project_id / $PROJECT_NUMBER"   # プロジェクトIDと番号が
 
 ```bash
 gcloud services enable \
-  cloudresourcemanager.googleapis.com \
   storage.googleapis.com \
   iam.googleapis.com \
   iamcredentials.googleapis.com \
@@ -265,7 +265,7 @@ gcloud iam workload-identity-pools providers create-oidc github \
 
 !!! note "条件を書き間違えたとき"
 
-    作り直さなくても、変数を正しく設定し直して、次のコマンドで条件だけを直せます。
+    作り直さなくても、変数を正しく設定し直して、次のコマンドで条件だけを直せます。直したあとは、このステップの最後にある `providers describe` で、リポジトリ名と番号が入っているか確かめます。
 
     ```bash
     gcloud iam workload-identity-pools providers update-oidc github \
