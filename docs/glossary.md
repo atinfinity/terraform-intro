@@ -50,6 +50,10 @@
 | 状態 | インポート（取り込み） | Import | すでにある実物を、Terraformの管理に入れること。`import` ブロックで書く |
 | 状態 | movedブロック | moved block | リソースの名前が変わったことを伝える書き方。作り直しを防ぐ |
 | 状態 | removedブロック | removed block | リソースを管理から外す書き方。`destroy = false` を付けると実物は残る |
+| CI/CD | CI/CD | Continuous Integration / Continuous Delivery | コードの確認や反映を自動で行う仕組み |
+| CI/CD | プルリクエスト | Pull request | GitHubで、変更をマージする前に提案して確認してもらう機能 |
+| CI/CD | GitHub Actions | GitHub Actions | GitHubに付いている、自動実行の仕組み |
+| CI/CD | ワークフロー | Workflow | GitHub Actionsの実行手順を書いたファイル。`.github/workflows/` に置く |
 | Google Cloud | プロジェクト | Project | リソースや料金をまとめる単位 |
 | Google Cloud | バケット | Bucket | Cloud Storageで、ファイルを入れる入れ物。名前は世界で一意 |
 | Google Cloud | オブジェクト | Object | バケットに置いたファイル |
@@ -65,5 +69,9 @@
 | Google Cloud | ラベル | Label | リソースに付ける、分類用の名前と値の組 |
 | Google Cloud | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
 | Google Cloud | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | Terraformなどのプログラムが自動で探して使う認証情報 |
+| Google Cloud | サービスアカウント | Service account | 人ではなくプログラムが使うID |
+| Google Cloud | カスタムロール | Custom role | 必要な権限だけを選んで作るロール |
+| Google Cloud | Workload Identity連携 | Workload Identity Federation | 外部の身分証を確かめて一時的な認証情報を渡し、キーなしで認証する仕組み |
+| Google Cloud | OIDCトークン | OpenID Connect token | GitHub Actionsなどが実行ごとに受け取る、短時間だけ有効な身分証 |
 
 Google Cloudの用語は、[Google Cloud入門の用語集](https://atinfinity.github.io/google-cloud-intro/glossary/)にもまとめています。

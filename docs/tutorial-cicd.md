@@ -610,4 +610,4 @@ rm -rf ~/tf-cicd
 
 完成したファイルは、このサイトのリポジトリの[examples/cicd](https://github.com/atinfinity/terraform-intro/tree/main/examples/cicd)にあります。Google CloudのCI/CDサービスを使う例は、Google Cloud入門の[Cloud BuildでCI/CD](https://atinfinity.github.io/google-cloud-intro/tutorial-cicd/)にあります。
 
-複数の環境への反映は「環境の分け方」、構成をまとめる方法は「モジュール」、既存リソースの扱いは「既存リソースの取り込みと名前変更」のページで扱います。
+あわせて、[モジュール](modules.md)、[環境の分け方](environments.md)、[既存リソースの取り込みと名前変更](refactoring.md)も読んでみてください。

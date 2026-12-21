@@ -19,6 +19,8 @@
 - [movedブロック](https://developer.hashicorp.com/terraform/language/block/moved)
 - [removedブロック](https://developer.hashicorp.com/terraform/language/block/removed)
 - [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)
+- [Terraformの自動実行](https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform)：CI/CDで動かすときの考え方
+- [秘密の値の扱い](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
 
 ## Google Cloudプロバイダ { #provider }
@@ -35,7 +37,16 @@
 - [Cloud Storageに状態を保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)
 - [再利用できるモジュールのベストプラクティス](https://docs.cloud.google.com/docs/terraform/best-practices/reusable-modules)
 - [ルートモジュールのベストプラクティス](https://docs.cloud.google.com/docs/terraform/best-practices/root-modules)：環境ごとのフォルダの分け方
+- [デプロイのパイプラインでWorkload Identity連携を使う](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines)
 - [Cloud Storageの料金](https://cloud.google.com/storage/pricing)
+
+## GitHub Actions { #github-actions }
+
+- [OIDCの仕様](https://docs.github.com/en/actions/reference/security/oidc)
+- [安全な使い方](https://docs.github.com/en/actions/reference/security/secure-use)
+- [デプロイとenvironment](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- [google-github-actions/auth](https://github.com/google-github-actions/auth)：Google Cloudへの認証
+- [hashicorp/setup-terraform](https://github.com/hashicorp/setup-terraform)：Terraformのインストール
 
 ## 姉妹サイト { #sister }
 
