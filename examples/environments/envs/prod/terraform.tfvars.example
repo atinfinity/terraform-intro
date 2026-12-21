@@ -1,0 +1,3 @@
+# terraform.tfvars にコピーして使う。パスワードなどの秘密の値は書かない
+project_id = "PROJECT_ID" # 本番用のプロジェクトIDに置き換える
+versioning = true

@@ -21,6 +21,11 @@ nav = [
     { "HCLの基本" = "hcl.md" },
     { "状態ファイル" = "state.md" },
   ] },
+  { "実践する" = [
+    { "チュートリアル：VPCとVMを作る" = "tutorial-vpc-vm.md" },
+    { "モジュール" = "modules.md" },
+    { "環境の分け方" = "environments.md" },
+  ] },
   { "資料" = [
     { "用語集" = "glossary.md" },
     { "参考リンク" = "references.md" },
