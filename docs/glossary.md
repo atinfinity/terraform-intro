@@ -18,6 +18,8 @@
 | 流れ | graph | terraform graph | リソースの依存関係を、DOTという図の書式で表示するコマンド |
 | 流れ | validate | terraform validate | コードの文法を確かめるコマンド |
 | 流れ | 作り直し | Replacement | 一度消して作り直す変更。`plan` では `-/+` と表示され、データが消えることがある |
+| 流れ | -chdir | -chdir | 指定したフォルダに移ってから、Terraformのコマンドを実行するオプション |
+| 流れ | 保存したplan | Saved plan file | `plan -out=ファイル名` で保存した差分。`apply` に渡すと、確認なしで反映される。秘密の値が入ることがあるので、Gitに入れない |
 | 書き方 | HCL | HashiCorp Configuration Language | Terraformのコードの書式 |
 | 書き方 | ブロック | Block | `resource "種類" "名前" { ... }` のような、設定のまとまり |
 | 書き方 | 引数 | Argument | ブロックの中の `名前 = 値` |
@@ -40,6 +42,8 @@
 | 状態 | ロック | State locking | 同時に変更されないよう、実行中は状態ファイルを1人だけが使えるようにする仕組み |
 | 状態 | ドリフト | Drift | 手で変更したなどの理由で、コードと実物がずれた状態 |
 | 状態 | ロックファイル | Dependency lock file | 選ばれたプロバイダのバージョンの記録（`.terraform.lock.hcl`）。状態のロックとは別のもので、Gitに入れる |
+| 状態 | prefix | prefix | `gcs` バックエンドで、バケットの中の状態ファイルの置き場所を分ける指定 |
+| 状態 | workspace | CLI workspace | 1つのフォルダで、複数の状態ファイルを切り替える機能。HCP Terraformのworkspaceとは別のもの |
 | Google Cloud | プロジェクト | Project | リソースや料金をまとめる単位 |
 | Google Cloud | バケット | Bucket | Cloud Storageで、ファイルを入れる入れ物。名前は世界で一意 |
 | Google Cloud | オブジェクト | Object | バケットに置いたファイル |

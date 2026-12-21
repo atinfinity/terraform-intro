@@ -167,7 +167,7 @@ cp envs/dev/terraform.tfvars.example envs/dev/terraform.tfvars
 cp envs/prod/terraform.tfvars.example envs/prod/terraform.tfvars
 ```
 
-`git clone` が「already exists」で止まったら、前に取得したフォルダが残っています。`git -C ~/terraform-intro pull` で最新にして、続きへ進んでください。
+`git clone` が「already exists」で止まったら、前に取得したフォルダが残っています。`git -C ~/terraform-intro pull` で最新にして、上の `cd ~/terraform-intro/examples/environments` の行から実行し直してください。
 
 `nano envs/dev/terraform.tfvars` のように開き、**両方のファイル**の `PROJECT_ID` を、自分の練習用プロジェクトのIDに書き換えます。
 
