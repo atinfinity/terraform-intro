@@ -1,0 +1,24 @@
+name: Terraform examples check
+on:
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~> 1.17"
+      - run: terraform fmt -check -recursive -diff examples
+      - name: Validate each example
+        run: |
+          for dir in examples/*/; do
+            [ -d "$dir" ] || continue
+            echo "== ${dir}"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done

@@ -1,0 +1,9 @@
+site/
+.cache/
+__pycache__/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
