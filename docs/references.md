@@ -20,6 +20,9 @@
 - [removedブロック](https://developer.hashicorp.com/terraform/language/block/removed)
 - [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)
 - [Terraformの自動実行](https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform)：CI/CDで動かすときの考え方
+- [count](https://developer.hashicorp.com/terraform/language/meta-arguments/count)と[for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)
+- [for式](https://developer.hashicorp.com/terraform/language/expressions/for)と[関数の一覧](https://developer.hashicorp.com/terraform/language/functions)
+- [terraform console](https://developer.hashicorp.com/terraform/cli/commands/console)
 - [テスト](https://developer.hashicorp.com/terraform/language/tests)と[モック](https://developer.hashicorp.com/terraform/language/tests/mocking)
 - [秘密の値の扱い](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
 - [ライセンスのFAQ](https://www.hashicorp.com/en/license-faq)
@@ -36,6 +39,11 @@
 
 - [local_file](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file)：手元にファイルを作る
 - [random_pet](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/pet)：ランダムな名前を作る
+
+## 静的チェック { #static-check }
+
+- [TFLint](https://github.com/terraform-linters/tflint)と[Google Cloud用のルール](https://github.com/terraform-linters/tflint-ruleset-google)
+- [Trivy](https://trivy.dev/)：危ない設定などを見つける道具
 
 ## Google Cloud公式 { #google-cloud }
 
